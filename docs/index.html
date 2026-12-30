@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Banco Sementinha</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://enszinyoibjtkyuacgun.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#003641">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600;700;800&display=swap">
+<style>
+:root{--deep:#003641;--teal:#007a6e;--sky:#a9e6de;--lime:#c9d200;--ink:#07323a;--soft:#4b6a6f;--line:#d5e3e2;--pale:#e8f6f3;--coral:#c2412d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:16px/1.5 Asap,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.08;font-weight:800}h2{font-size:22px;line-height:1.2;font-weight:800}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+.stackv{display:grid;gap:18px;padding-block:22px 40px}
+.top{background:var(--deep);color:#fff}
+.top .w{display:flex;align-items:center;gap:10px;padding-block:10px}
+.top b{flex:1;font-size:18px}
+.top button{color:#fff;padding:0 10px;display:flex;align-items:center;gap:6px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.go{background:var(--teal);color:#fff;font-weight:700;padding:12px 20px;font-size:18px;width:100%}
+.alt{border:2px solid var(--teal);color:var(--teal);font-weight:700;padding:8px 16px}
+.bad{color:var(--coral);font-weight:700;padding:8px 12px}
+.lime{background:var(--lime);color:var(--deep);font-weight:800;padding:12px 20px}
+.scene{background:var(--sky)}
+.scene svg.tree{display:block;width:100%;height:auto;max-height:52vh}
+.sal{background:var(--deep);color:#fff;padding-bottom:20px}
+.sal .w{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.big{font-size:46px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.parts{display:flex;gap:22px}.parts div{display:grid}.parts strong{font-size:19px;white-space:nowrap}.parts span{font-size:14px;color:#bfe3df}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.acts button{display:grid;justify-items:center;gap:6px;font-weight:700;font-size:15px;padding:4px 0}
+.acts i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff}
+.acts .l i{background:var(--lime);color:var(--deep)}
+.acts svg.i{width:30px;height:30px}
+.kid5 .acts i{width:76px;height:76px}.kid5 .acts svg.i{width:38px;height:38px}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row>div{flex:1}.row small{display:block;color:var(--soft);font-size:14px}
+.row strong{white-space:nowrap}.plus{color:#3d7300}
+.note{background:var(--pale);border-radius:14px;padding:14px 16px}
+.pend{background:#fff3cf;border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center}.pend p{flex:1}
+.coins,.bills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.coins button{width:58px;height:58px;border-radius:50%;font-weight:800;font-size:14px;background:#d99a3d;border:4px solid #b8772a;color:#3d2300;padding:0}
+.coins button.r{background:#d9dedd;border-color:#dba63f;color:#23393c}
+.bills button{width:calc(33.33% - 8px);max-width:150px;height:62px;border-radius:6px;font-weight:800;font-size:21px;color:#fff;box-shadow:inset 0 0 0 4px #ffffff55}
+.amt{text-align:center}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.seg button{border:2px solid var(--line);padding:8px 4px;font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+input[type=text],input[type=number],input[type=tel],input[type=password],select{width:100%;font-size:16px;min-height:46px;border:2px solid #9dbab8;border-radius:10px;padding:8px 12px;background:#fff}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal)}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--pale)}.bar i{background:#e0a52c}.bar i+i{background:#7db61c}
+.cols{display:flex;align-items:end;gap:4px;height:170px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:end;height:100%;font-size:13px;text-align:center;color:var(--soft)}
+.cols i{display:block;background:#e0a52c}.cols i:first-child{background:#7db61c}
+.key{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#e0a52c;margin-right:6px}.key .n::before{background:#7db61c}
+.door{background:var(--deep);color:#fff;min-height:100%}
+.door .ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.door .ks button{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;font-size:22px;font-weight:800;padding:0 0 14px}
+.door .ks svg{display:block;width:100%;background:var(--sky);margin-bottom:12px}
+.door .mg{color:#fff;border:2px solid #5b8a90;font-weight:700;padding:10px 18px;display:flex;gap:8px;align-items:center;justify-content:center}
+.dreams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dreams button{border:2px solid var(--line);padding:6px}.dreams button[aria-pressed=true]{border-color:var(--teal);background:var(--pale)}
+.dream{position:relative;width:200px;height:200px;margin:auto}.dream svg{position:absolute;inset:0;width:100%;height:100%}.dream svg:first-child{filter:grayscale(1);opacity:.25}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.sum{display:flex;justify-content:space-between;gap:12px}.sum strong{white-space:nowrap}
+.over{position:fixed;inset:0;background:#003641f2;color:#fff;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;z-index:5}
+.over .c{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:320px}
+.over .c svg{width:52px;animation:pop .5s backwards}
+@keyframes pop{from{transform:scale(0) translateY(40px)}}
+.next{background:#eef8d6;border-radius:18px;padding:16px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}
+.fill{position:relative;width:112px;height:119px}.fill svg{position:absolute;inset:0;width:100%;height:100%}.fill svg:first-child{filter:grayscale(1);opacity:.28}
+.over .fill{width:170px;height:181px}.over .fill svg:last-child{animation:rise 1.8s .3s ease-out backwards}
+@keyframes rise{from{clip-path:inset(var(--a) 0 0 0)}}
+.moons{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.moons svg{width:30px;height:30px}
+.way{grid-column:1/-1}.way p{font-weight:600}.track{position:relative;height:44px;margin:4px 40px 4px 0}.track::before,.track i{content:"";position:absolute;left:0;top:18px;height:8px;border-radius:4px;width:100%;background:#cfe0a6}.track i{background:#ffb92e}
+.track svg{position:absolute;top:0;width:44px;height:44px}.track .sun{margin-left:-22px}.track .moon{left:calc(100% - 4px)}
+.fall{opacity:0;animation:fall 1.3s ease-in backwards}@keyframes fall{0%{opacity:1;transform:none}12%{transform:translateY(-14px)}80%{opacity:1}100%{opacity:0;transform:translateY(200px) rotate(200deg)}}
+.shrink{animation:shrink 1.1s ease-out}@keyframes shrink{from{transform:scale(var(--k))}}
+.rain{animation:rain .9s linear infinite}@keyframes rain{from{transform:translate(4px,-22px)}to{transform:translate(-4px,22px)}}
+.loss{background:#fbe9e4;border-radius:16px;padding:16px;display:grid;gap:4px}.loss .big{color:var(--coral)}
+.hold{position:relative;overflow:hidden;border:2px solid var(--coral);color:var(--coral);font-weight:700;font-size:17px;padding:12px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold::before{content:"";position:absolute;inset:0;background:#efb3a6;transform:scaleX(0);transform-origin:left}.hold.on::before{transform:scaleX(1);transition:transform 3s linear}.hold span{position:relative}
+.over .pic{width:min(320px,80vw);border-radius:20px;overflow:hidden}
+.fly{animation:fly 1.6s ease-in-out infinite alternate}@keyframes fly{from{transform:translate(-5px,2px)}50%{transform:translate(4px,-6px)}to{transform:translate(7px,3px)}}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.why button{border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;text-align:left;font-weight:800;font-size:17px;line-height:1.2}.why svg{width:46px;height:46px;flex:none}.why small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.why button[aria-pressed=true]{border-color:var(--teal);background:var(--pale)}
+.why button:last-child:nth-child(odd){grid-column:1/-1}
+.loss.calm{background:var(--pale)}.loss.calm .big{color:var(--deep)}
+.dirt{background:#efe6cf;border-radius:14px;padding:14px 16px}
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.box{position:fixed;inset:0;background:#003641cc;z-index:6;display:grid;place-items:end center;overflow-y:auto}
+.box>div{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:20px 18px 26px;display:grid;gap:14px;animation:up .3s ease-out}@keyframes up{from{transform:translateY(60px);opacity:.4}}
+@media(min-width:620px){.box{place-items:center}.box>div{border-radius:24px}}
+.box .hd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}.box .fill{width:96px;height:102px}
+.age{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.age div{background:var(--pale);border-radius:14px;padding:10px 14px}.age strong{display:block;font-size:22px;line-height:1.2}
+.tip{border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start}.tip>svg{width:44px;height:44px}.tip.up{background:#eef8d6}.tip.dn{background:#fbe9e4}.tip p{display:flex;justify-content:space-between;gap:10px}.tip p b{white-space:nowrap}
+.login .in{gap:20px}.login .ava{width:112px;height:112px}.login h1{text-align:center}
+.login label{width:min(300px,100%);font-size:18px;text-align:center}.login label input{font-size:30px!important;text-align:center;letter-spacing:.25em;min-height:60px;color:var(--ink);border-color:#6fd6c6;font-weight:800}
+.login .lime{width:min(300px,100%);font-size:18px}.login .lnk{color:#fff;text-decoration:underline;padding:0 14px;font-weight:600}
+.dots{display:flex;gap:18px;height:22px}.dots i{width:22px;height:22px;border-radius:50%;border:2.500px solid #fff}.dots i.on{background:var(--lime);border-color:var(--lime)}
+.dots.no{animation:no .4s}@keyframes no{25%{transform:translateX(-12px)}50%{transform:translateX(12px)}75%{transform:translateX(-8px)}}
+.keys{display:grid;grid-template-columns:repeat(3,76px);gap:10px 18px}.keys button{height:62px;border-radius:18px;background:#ffffff24;border:1.500px solid #ffffff55;color:#fff;font-size:28px;font-weight:800}.keys button:active{background:var(--lime);color:var(--deep)}.keys .del{font-size:16px}
+.login.pw .in{gap:13px;padding-block:18px}.login.pw .brand{font-size:22px}.login.pw .brand svg{width:38px;height:38px}.login.pw .ava{width:96px;height:96px}.login.pw h1{font-size:28px}.login.pw .keys button{height:54px}
+@media(max-height:720px){.login.pw .in{gap:7px;padding-block:8px}.login.pw .ava{width:58px;height:58px}.login.pw h1{font-size:22px}.login.pw .keys{gap:7px 18px}.login.pw .keys button{height:44px;min-height:44px;font-size:24px}.login.pw .keys .del{font-size:15px}.login.pw .foot button{min-height:46px}}
+body:has(.login) #toast{bottom:auto;top:14px}
+.acc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}.acc .ava{width:64px;height:64px}
+.live{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.live small{font-size:17px;color:#3d7300}
+.sway{animation:sway 1.8s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.bud{width:230px;height:230px;border-radius:50%;background:#0b5560;padding:0}.bud svg{width:100%;height:100%;animation:wob .5s}
+@keyframes wob{20%{transform:rotate(-14deg) scale(1.1)}50%{transform:rotate(12deg) scale(1.14)}80%{transform:rotate(-6deg)}}
+body:has(.nav) #app{padding-bottom:84px}
+#app:has(.door){height:100%}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;flex:1;line-height:1}.brand svg{width:32px;height:32px;flex:none}
+.strip{background:#00a091;color:var(--deep);font-weight:700}.strip .w{display:flex;justify-content:space-between;gap:10px;padding-block:9px}
+.sal,.door{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='1.500'%3E%3Cpath d='M0 42Q0 0 42 0 42 42 0 42zM42 84Q42 42 84 42 84 84 42 84zM42 42 84 0M0 84 42 42'/%3E%3C/svg%3E"),linear-gradient(#00404a,#00776c)}
+.door{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='1.500'%3E%3Cpath d='M0 42Q0 0 42 0 42 42 0 42zM42 84Q42 42 84 42 84 84 42 84zM42 42 84 0M0 84 42 42'/%3E%3C/svg%3E"),linear-gradient(#003641,#0a6a68 55%,#2f9a83)}
+.who{display:flex;gap:14px;align-items:center;flex:1 1 220px}.who button{padding:0 8px;color:#fff}
+.ava{width:68px;height:68px;border-radius:50%;border:3px solid #6fd6c6;background:var(--deep);display:grid;place-items:center;flex:none;overflow:hidden;color:#fff;font-weight:800;font-size:30px}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}.who .ava{width:84px;height:84px}
+.who{flex:1 1 100%}.who .big{font-size:clamp(28px,9vw,46px)}.bal{display:flex;align-items:center;gap:4px}.bal button{flex:none}
+.sal .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.sal .two div{background:#00364166;border-radius:12px;padding:8px 14px}
+.sal .acts{padding-top:18px}.sal .acts button{color:#fff}.sal .acts i{background:#00a091;border:1.500px solid #8fe0d3}.sal .acts .l i{background:var(--lime)}
+.sheet{background:#fff;border-radius:22px 22px 0 0;margin-top:-20px;position:relative}
+.nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px #00364122;z-index:3}
+.nav .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:6px}
+.nav button{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;color:#3f5c61;padding:4px 0}.nav button[aria-current]{color:var(--teal)}
+.nav .mid i{display:grid;place-items:center;width:62px;height:62px;margin-top:-32px;border-radius:50%;background:#00a091;color:#fff;border:4px solid #fff;box-shadow:0 3px 10px #00364144}.nav .mid svg{width:30px;height:30px}
+.login{min-height:100%;display:flex;flex-direction:column}.login .in{flex:1;display:grid;align-content:center;justify-items:center;gap:34px;padding-block:36px;width:100%}
+.login .brand{flex:none;font-size:30px;gap:12px}.login .brand svg{width:56px;height:56px}
+.login .ks{display:flex!important;flex-wrap:wrap;justify-content:center;gap:28px!important}.login .ks button{background:none;color:#fff;border-radius:18px;overflow:visible;padding:8px;font-size:24px;display:grid;justify-items:center;gap:4px}
+.login .ks small{font-size:15px;font-weight:400}.login .ks .ava{width:128px;height:128px;margin-bottom:8px}.login .ks .ava svg{width:170px;margin:0 -24px}
+.foot{background:var(--deep);display:grid}.foot button{color:#fff;font-weight:700;min-height:60px;display:flex;gap:10px;align-items:center;justify-content:center}
+#toast{pointer-events:none;position:fixed;left:16px;right:16px;bottom:96px;max-width:480px;margin:auto;background:var(--ink);color:#fff;border-radius:12px;padding:14px 18px;font-weight:600;z-index:9}#toast:empty{display:none}
+summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+details li{margin-bottom:8px}
+@media(max-width:380px){.big{font-size:38px}.acts button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="app"><div class="door"><div class="w stackv"><h1>Banco Sementinha</h1><p>Abrindo o cofre…</p></div></div></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=c=>'R$\u00a0'+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const day=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'});
+const cents=v=>Math.max(0,Math.round(parseFloat(String(v).replace(',','.'))*100)||0);
+const P={home:'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6',exit:'M14 4h5v16h-5M4 12h10M10 8l4 4-4 4',dep:'M12 3v12M7 10l5 5 5-5M4 20h16',use:'M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0',plant:'M12 21v-9M12 12c0-5-4-7-8-7 0 5 3 7 8 7zM12 14c0-4 3-6 8-6 0 4-3 6-8 6z',time:'M12 7v5l3 2M12 3a9 9 0 1 0 9 9M21 3v5h-5',star:'M12 3l2.7 5.7 6.3.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z',list:'M5 6h14M5 12h14M5 18h9',back:'M15 5l-7 7 7 7',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',snd:'M4 9v6h4l5 4V5L8 9zM17 8a5 5 0 0 1 0 8',key:'M8 15a4 4 0 1 1 3.500-6H21v4h-3v3h-3v-3h-3.500A4 4 0 0 1 8 15z'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const coin=(x,y,r,born,txt='$')=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/14).toFixed(2)})"><circle r="14" cy="2" fill="${born?'#4f7d0c':'#a86a12'}"/><circle r="14" fill="${born?'#e6f27a':'#f7c843'}"/><circle r="10.500" fill="none" stroke="${born?'#8db51c':'#cf8f1c'}" stroke-width="1.800"/><text y="5" text-anchor="middle" font-size="${String(txt).length>2?11:txt==='$'?14:16}" font-weight="800" fill="${born?'#45700a':'#6b3f08'}">${txt}</text></g>`;
+const budArt=`<path d="M0 2C-15-4-14-24 0-34 14-24 15-4 0 2z" fill="#e6f27a" stroke="#8db51c" stroke-width="2"/><path d="M0 4C-20 2-19-16-9-24-9-12-5-5 0 4zM0 4C20 2 19-16 9-24 9-12 5-5 0 4z" fill="#4b8a22"/>`;
+// moeda incompleta: apagada, com a cor subindo de baixo para cima
+let cid=0;const part=(x,y,r,fr,born)=>{const id='cp'+cid++,h=Math.max(1.5,30*Math.min(1,fr));return `<clipPath id="${id}"><rect class="gr" x="-15" y="${(16-h).toFixed(1)}" width="30" height="${h.toFixed(1)}"/></clipPath><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/14).toFixed(2)})"><circle r="13" fill="#ffffff80" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><g clip-path="url(#${id})">${coin(0,0,14,born,'')}</g></g>`};
+// lugares em fileiras dentro da copa, na ordem de leitura, com a maior moeda que couber
+function slots(m){for(let r=24;;r-=1){const l=[],k=Math.ceil(80/(2*r));for(let i=-k;i<=k;i++){const y=i*2*r;if(Math.abs(y)+r>90)continue;const w=112*Math.sqrt(1-(y/100)**2)-r,c=Math.floor(w/(r+.5))+1;for(let j=0;j<c;j++)l.push([(j-(c-1)/2)*(2*r+1),y])}
+  if(l.length>=m||r<8)return {r,l:l.sort((a,b)=>Math.hypot(a[0],a[1]*1.2)-Math.hypot(b[0],b[1]*1.2)).slice(0,m).sort((a,b)=>a[1]-b[1]||a[0]-b[0])}}}
+const unit=(c,num)=>(num?[100,200,500,1000,2000,5000,10000,100000]:[100,500,1000,5000,10000,100000]).find(u=>c/u<=40)||1e6;
+
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+const hole=(x,y,r)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r-1}" fill="#3d2a1055" stroke="#fff" stroke-width="1.500" stroke-dasharray="3 3"/>`;
+// fruta podre: moeda gasta em desejo, amassada, com mofo e mordida
+const rotten=(x,y,r,t)=>`<g transform="translate(${x} ${y}) scale(${(r/14).toFixed(2)})"><ellipse cx="1" cy="11" rx="18" ry="5" fill="#3b2c12" opacity=".5"/><path d="M-14 1C-15-9-6-13 1-12 5-8 9-13 12-7 17 1 13 11 2 12-8 13-14 9-14 1z" fill="#7d6526" stroke="#4a3a12" stroke-width="1.800"/><path d="M-12 5q5 7 14 6 8-1 11-7-1 8-11 9-11 1-14-8z" fill="#4a3a12" opacity=".55"/><circle cx="-8" cy="-5" r="3.500" fill="#7f9a55"/><circle cx="9" cy="5" r="2.600" fill="#7f9a55"/><text y="5" text-anchor="middle" font-size="${String(t).length>2?11:14}" font-weight="800" fill="#f3e3b0">${t}</text></g>`;
+const FL=[[22,286],[62,279],[250,281],[284,286],[98,283],[318,277],[42,297],[232,292]];
+function floor(b,num,x0){ // sujeira cresce com o peso do que foi gasto em desejo
+  let o='';(b.gifts?FL.slice(0,Math.min(8,b.gifts)):[]).forEach(([x,y],i)=>{const c=['#fff','#ffd3e2','#ffe27a'][i%3];o+=`<g transform="translate(${x} ${y})"><path d="M0 0v-15M0-4q6-1 7-6" stroke="#2f6b22" stroke-width="2.500" fill="none"/><g fill="${c}"><circle cx="-4.500" cy="-18" r="4.200"/><circle cx="4.500" cy="-18" r="4.200"/><circle cy="-22.500" r="4.200"/><circle cy="-14" r="4.200"/></g><circle cy="-18" r="3" fill="#f2a52b"/></g>`});
+  const v=b.rot||0;if(!v)return {o,lv:0};
+  const lv=v/(v+b.w+b.p+b.b),u=[100,200,500,1000,2000,5000,10000,100000].find(u=>v/u<=12)||1e6,n=Math.max(1,Math.ceil(v/u)),xs=[128,216,92,252,56,288,110,234,74,270,38,146];
+  if(lv>.12)o+=`<g fill="#5d4a1c" opacity="${Math.min(.8,.35+lv).toFixed(2)}"><ellipse cx="110" cy="308" rx="${50+lv*70|0}" ry="${5+lv*7|0}"/><ellipse cx="245" cy="306" rx="${44+lv*60|0}" ry="${5+lv*7|0}"/></g>`;
+  const at=xs.slice(0,n).map((x,i)=>[x,i<6?301:313]).sort((a,c)=>a[1]-c[1]||a[0]-c[0]);
+  at.forEach(([x,y],i)=>{o+=rotten(x,y,12,num?Math.min(v,(i+1)*u)%100?'':Math.min(v,(i+1)*u)/100:'')});
+  const st=lv>.4?5:lv>.2?3:1;
+  for(let i=0;i<st;i++){const x=[118,240,70,280,200][i];o+=`<path d="M${x} 282q-9-9 0-18t0-18${lv>.4?'t0-18':''}" stroke="#8a9a2c" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>`}
+  for(let i=0;i<st+1;i++){const x=[136,226,86,262,50,300][i],y=[272,268,276,262,266,270][i];o+=`<g transform="translate(${x} ${y})"><g class="fly" style="animation-delay:-${i*.4}s"><ellipse cx="-3" cy="-3" rx="4" ry="2.500" fill="#ffffffc0"/><ellipse cx="3" cy="-3" rx="4" ry="2.500" fill="#ffffffc0"/><ellipse rx="3.600" ry="2.600" fill="#1d1d1d"/></g></g>`}
+  return {o,lv};
+}
+// old = saldo antes do gasto: moedas que saem caem e deixam buracos; a copa seca conforme a perda
+// fruto que ainda cresce: balança no galho e abre a caixinha ao toque
+const ripe=(x,y,r,inner)=>`<g class="tap" data-f="bud" role="button" tabindex="0" aria-label="Ver o fruto que está crescendo" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${r+7}" fill="#fff" opacity="0"/><g class="sway"><path d="M0 ${-r+2}q-2-6 2-9" stroke="#69411f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M1 ${-r}c-12-1-15-8-14-12 9-1 14 4 14 12zM1 ${-r}c12-1 15-8 14-12-9-1-14 4-14 12z" fill="#b7e05a" stroke="#4b8a22" stroke-width="1.500"/>${inner}</g></g>`;
+// Cena: árvore = dinheiro plantado (cresce), pote = carteira (fica parado)
+function tree(b,small,num,old){
+  const g=b.p+b.b,g0=old?old.p+old.b:g,L=g0?(g0-g)/g0:0,sz=c=>{const q=Math.min(1,Math.sqrt(c/30000));return num?.68+.32*q:.45+.55*q},s=g0?sz(g):0,u=unit(g0,num),n=Math.floor(g/u),n0=Math.floor(g0/u),nb=Math.min(n,Math.floor(b.b/u)),nb0=old?Math.floor(old.b/u):nb;
+  const [c1,c2,c3]=['#4b8a22','#69a82b','#8dc63f'].map(c=>mix(c,'#b5803a',old&&old.sad?Math.min(1,L*1.1):0)),sad=old&&old.sad&&L>0,fl=small?{o:'',lv:0}:floor(b,num),mud=c=>mix(c,'#7a6a35',Math.min(.75,fl.lv*1.3)),pg=old?old.prev??g:g,np=Math.floor(pg/u);
+  let o='';
+  if(g0){
+    const rem=(g%u+(b.grow||0))/u,has=num&&(rem>.004||b.grow!=null),N=Math.max(n0,n+(has?1:0));
+    const z=num?slots(N):{r:n0>24?12.5:15,l:Array.from({length:N},(_,i)=>{const r=.86*Math.sqrt((i+.5)/Math.max(n0,10)),a=i*2.4;return [Math.cos(a)*r*108,4+Math.sin(a)*r*72]})};
+    let drop='';z.l.forEach(([x,y],i)=>{y-=182;const t=num?(i+1)*u/100:'$';o+=i<n?(b.tap?`<g class="tap" data-f="${i}">${coin(x,y,z.r,i>=n-nb,t)}</g>`:coin(x,y,z.r,i>=n-nb,t)):i===n&&has?(b.tap?ripe(x,y,z.r,part(0,0,z.r*.92,Math.min(.97,rem),1)):part(x,y,z.r,Math.min(.97,rem),b.b>0||b.grow!=null)):hole(x,y,z.r);
+      if(i>=n&&i<np)drop+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="fall" style="animation-delay:${Math.min(1.2,(np-1-i)*.09).toFixed(2)}s">${coin(0,0,z.r,i>=n0-nb0,t)}</g></g>`});
+    o+=drop;
+    if(!num&&b.fr!=null){const r=.86*Math.sqrt((n+.5)/Math.max(n+1,10)),a=n*2.4;o+=`<g ${b.tap?'class="tap" data-f="bud" role="button" tabindex="0" aria-label="Ver o fruto que está crescendo"':''} transform="translate(${(Math.cos(a)*r*108).toFixed(1)} ${(-164+Math.sin(a)*r*72).toFixed(1)}) scale(${(.6+.7*b.fr).toFixed(2)})"><circle cy="-14" r="30" fill="#fff" opacity="0"/><g class="sway">${budArt}</g></g>`}
+    o=`<ellipse cx="14" cy="3" rx="96" ry="11" fill="#3f7a2c" opacity=".55"/><path d="M-15 0Q-7-50-9-110L9-110Q9-50 19 0Q4-7-15 0z" fill="#8a5a33"/><path d="M4-3Q3-60 3-110L9-110Q9-50 19 0z" fill="#69411f"/><path d="M0-80Q-28-95-44-128M2-88Q26-100 40-130" stroke="#8a5a33" stroke-width="9" fill="none" stroke-linecap="round"/>${g?`<g fill="${c1}"><circle cx="-70" cy="-160" r="52"/><circle cx="72" cy="-158" r="52"/><circle cx="0" cy="-150" r="58"/><circle cx="0" cy="-205" r="66"/></g><g fill="${c2}"><circle cx="-74" cy="-170" r="47"/><circle cx="64" cy="-170" r="49"/><circle cx="-6" cy="-214" r="59"/><circle cx="-4" cy="-168" r="52"/></g><g fill="${c3}"><circle cx="-84" cy="-184" r="26"/><circle cx="-24" cy="-232" r="32"/></g>`:'<path d="M-44-128Q-70-140-82-176M-44-128Q-44-165-28-196M40-130Q66-142 80-178M40-130Q40-170 22-206M-60-146l-28 2M62-150l28 4M0-110Q2-160-2-226" stroke="#8a5a33" stroke-width="7" fill="none" stroke-linecap="round"/>'}`+o;
+  }else o=`<ellipse rx="42" ry="10" fill="#7a4e2b"/><ellipse cx="-3" cy="-3" rx="34" ry="7" fill="#96643a"/>${small?'':'<path d="M0-3v-20M0-15c0-11-9-15-18-15 0 11 7 15 18 15zM0-20c0-9 7-13 16-13 0 9-6 13-16 13z" stroke="#4b8a22" stroke-width="3" fill="#8dc63f" stroke-linejoin="round"/>'}`;
+  const wu=unit(b.w*2.6),wn=Math.min(15,Math.floor(b.w/wu)),wr=b.w%wu/wu;let j='';
+  for(let i=0;i<wn;i++)j+=coin(-16+i%3*16,-9-Math.floor(i/3)*10,9,0);
+  if(wr&&wn<15)j+=part(-16+wn%3*16,-9-Math.floor(wn/3)*10,9,wr,0);
+  const jar=small?'':`<g transform="translate(352 296)"><ellipse cx="5" cy="2" rx="37" ry="6" fill="#3f7a2c" opacity=".55"/><rect x="-31" y="-66" width="62" height="68" rx="12" fill="#ffffffa6"/>${j}<rect x="-31" y="-66" width="62" height="68" rx="12" fill="none" stroke="#2c7f80" stroke-width="3"/><rect x="-26" y="-76" width="52" height="11" rx="4" fill="#2c7f80"/><path d="M-22-54v38" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
+  return `<svg class="tree" viewBox="0 0 400 ${small?325:350}" role="img" aria-label="Árvore com ${n} moedas"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#7fd6cf"/><stop offset="1" stop-color="#d9f5e4"/></linearGradient></defs><rect x="-1800" width="4000" height="325" fill="url(#sk)"/><circle cx="52" cy="50" r="25" fill="#ffd84d" opacity="${sad?.25:1}"/>${sad?`<rect x="-1800" width="4000" height="325" fill="#4a5a68" opacity="${(.2+.35*L).toFixed(2)}"/><path d="M92 74q2-28 32-24 16-28 48-10 34-8 34 34z" fill="#6d7c88"/><g class="rain" stroke="#dbeaf2" stroke-width="3" stroke-linecap="round">${[104,124,144,164,184,200].map((x,i)=>`<path d="M${x} ${92+i%2*18}l-3 13"/>`).join('')}</g>`:''}<path d="M280 58q4-20 24-16 12-18 31-5 20-3 21 21z" fill="#fff" opacity=".85"/><path d="M-1800 240H-200Q-100 300-10 262Q80 190 190 246T410 226Q500 200 640 240H2200V325H-1800z" fill="${mud('#9ed6a0')}"/><path d="M-1800 270H-200Q-100 310-10 284Q110 246 230 274T410 266Q500 260 640 276H2200V325H-1800z" fill="${mud('#6fb552')}"/><path d="M-1800 312H-10Q130 296 410 308H2200V325H-1800z" fill="${mud('#5aa040')}"/><g transform="translate(${small?200:172} 294) scale(${s||1})"><g ${pg>g?`class="shrink" style="--k:${(sz(pg)/(s||1)).toFixed(3)}"`:''}>${o}</g></g><rect x="-1800" y="324" width="4000" height="30" fill="${mud('#5aa040')}"/>${jar}${fl.o}</svg>`;
+}
+const D={
+ bola:['Bola','<circle cx="50" cy="50" r="38" fill="#fff" stroke="#07323a" stroke-width="4"/><path d="M50 33l16 12-6 19H40l-6-19zM50 33V13M66 45l19-7M60 64l12 17M40 64L28 81M34 45l-19-7" fill="#07323a" stroke="#07323a" stroke-width="4" stroke-linejoin="round"/>'],
+ bici:['Bicicleta','<g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g stroke="#07323a"><circle cx="24" cy="64" r="18"/><circle cx="76" cy="64" r="18"/></g><path d="M24 64l14-28h30l-20 28zM38 36l10 28M76 64L64 24h10M32 30h12" stroke="#d9442c"/></g>'],
+ livro:['Livro','<path d="M50 26Q30 14 10 22v56q20-8 40 4 20-12 40-4V22q-20-8-40 4z" fill="#fff" stroke="#6a4a9c" stroke-width="5" stroke-linejoin="round"/><path d="M50 26v56M20 36q10-3 20 2M20 50q10-3 20 2M60 38q10-5 20-2M60 52q10-5 20-2" stroke="#6a4a9c" stroke-width="4" fill="none"/>'],
+ urso:['Brinquedo','<g fill="#b97a3f"><circle cx="26" cy="26" r="14"/><circle cx="74" cy="26" r="14"/><circle cx="50" cy="52" r="37"/></g><ellipse cx="50" cy="65" rx="17" ry="13" fill="#f0d2a4"/><g fill="#3d2300"><circle cx="37" cy="45" r="4.500"/><circle cx="63" cy="45" r="4.500"/><ellipse cx="50" cy="59" rx="6" ry="4"/></g><path d="M43 68q7 6 14 0" stroke="#3d2300" stroke-width="3" fill="none"/>'],
+ pres:['Presente','<rect x="16" y="42" width="68" height="46" rx="4" fill="#00a091"/><rect x="10" y="28" width="80" height="18" rx="4" fill="#007a6e"/><path d="M50 28v60" stroke="#c9d200" stroke-width="11"/><path d="M50 28C30 28 26 8 38 8s12 20 12 20S50 8 62 8s8 20-12 20z" fill="none" stroke="#c9d200" stroke-width="6"/>']};
+const dsvg=(k,x='')=>`<svg viewBox="0 0 100 100" ${x}>${(D[k]||D.pres)[1]}</svg>`;
+
+let db=null,kids=[],txs=[],cfg=null,ready={},dirty=false,err='',lastSpeak='';
+let S={view:'door',kid:null,amt:0,to:'garden',why:'',wk:5,add:0,cut:0,hide:false,sure:'',auth:null,acc:null,made:0,tap:0,fruit:null,icon:'pres',draft:{}};
+const kid=()=>kids.find(k=>k.id===S.kid);
+const conta=k=>String((k.order??0)+1).padStart(4,'0');
+const mem={get(){try{return localStorage.getItem('bs-conta')}catch(e){return null}},set(v){try{v?localStorage.setItem('bs-conta',v):localStorage.removeItem('bs-conta')}catch(e){}}};
+let pb='',bad=0,shake=0,lockTill=0,seen=Date.now(); // senha digitada fica só na memória
+const locked=()=>{const q=Math.ceil((lockTill-Date.now())/1000);if(q>0){toast(`Muitas tentativas. Espere ${q} segundos.`);return true}return false};
+const miss=()=>{if(++bad>=5){bad=0;lockTill=Date.now()+30000}};
+const five=k=>k.mode!=='numeros';
+
+// Saldo sempre recalculado pelo extrato. Uso sai da carteira, depois do que nasceu, por fim do tronco.
+function take(b,a){for(const f of['w','b','p']){const x=Math.min(b[f],a);b[f]-=x;a-=x}return a}
+// Rende à meia-noite, só sobre o que foi plantado (p). As regras têm data: mudar a taxa não altera o passado.
+const dayOf=t=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5);
+const dayTs=d=>{const x=new Date(d*864e5);return new Date(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate()).getTime()};
+const rulesOf=k=>k?.rules?.length?k.rules:[{from:0,cpd:2,cap:0}];
+const ruleAt=(k,d)=>rulesOf(k).filter(r=>r.from<=d).pop()||rulesOf(k)[0];
+const daily=(r,p)=>{const y=p*r.cpd/100;return r.cap?Math.min(r.cap,y):y};
+function fold(id,skip){
+  const k=kids.find(k=>k.id===id),b={w:0,b:0,p:0,bad:0,dep:0,yld:0,rot:0,gifts:0,days:[]},clean=v=>{b.rot=Math.max(0,b.rot-v)},lp=[],lb=[],G=()=>b.p+b.b,pop=(l,v)=>{while(v>0&&l.length){const q=l.at(-1),x=Math.min(q.a,v);q.a-=x;v-=x;if(!q.a)l.pop()}};let d=null,f=0;
+  const upto=n=>{if(d===null){d=n;return}
+    while(d<n){d++;f+=daily(ruleAt(k,d),b.p);const y=Math.floor(f+1e-6);if(y>0){const g0=G();f-=y;b.b+=y;b.yld+=y;lb.push({a:y,at:dayTs(d)});if(Math.floor(g0/100)!==Math.floor(G()/100))b.since=dayTs(d);clean(y);b.days.push({type:'yield',kid:id,at:dayTs(d),amount:y})}}};
+  for(const t of txs)if(t.kid===id&&t.status==='ok'&&t.id!==skip){
+    upto(dayOf(t.at));const p0=b.p,b0=b.b,g0=G();
+    if(t.type==='dep'){b[t.to==='wallet'?'w':'p']+=t.amount;b.dep+=t.amount;if(t.to!=='wallet')clean(t.amount)}
+    else if(t.type==='plant'){if(t.amount>b.w)b.bad=1;const x=Math.min(b.w,t.amount);b.w-=x;b.p+=x;clean(x)}
+    else if(t.type==='yield'){b.b+=t.amount;b.yld+=t.amount}
+    else if(t.type==='use'){if(take(b,t.amount))b.bad=1;if(t.why==='quero')b.rot+=t.amount;if(t.why==='doar'||t.why==='presentear')b.gifts++}
+    if(b.p>p0)lp.push({a:b.p-p0,at:t.at});else pop(lp,p0-b.p);if(b.b>b0)lb.push({a:b.b-b0,at:t.at});else pop(lb,b0-b.b);
+    if(G()!==g0&&(!g0||(t.type==='use'?G()%100!==g0%100:G()%100<g0%100)))b.since=t.at;
+  }
+  if(d!==null)upto(dayOf(Date.now()));
+  b.lots=[...lp,...lb];b.f=f;b.t=b.w+b.b+b.p;return b;
+}
+const now=k=>ruleAt(k,dayOf(Date.now()));
+const perDay=(k,p)=>daily(now(k),p);
+// principal + depósitos semanais; o que nasce não rende de novo
+function grow(k,p,born,n,add=0){let y=0;for(let i=1;i<=n;i++){y+=perDay(k,p);if(i%7===0)p+=add}return {put:p,born:born+Math.floor(y+1e-6)}}
+// Próxima moeda de R$ 1: quanto já cresceu (contando a parte de hoje) e quantas noites faltam
+const today0=()=>dayTs(dayOf(Date.now()));
+const elapsed=()=>Math.min(1,(Date.now()-today0())/(dayTs(dayOf(Date.now())+1)-today0()));
+function next(k,b){const y=perDay(k,b.p),h=(b.p+b.b)%100+b.f;return {y,fr:Math.min(.99,(h+y*elapsed())/100),n:y?Math.max(1,Math.ceil((100-h)/y-1e-6)):0,many:Math.floor((h+y)/100)}}
+const noites=n=>n+(n===1?' noite':' noites');
+const fillCoin=(fr,from,id='')=>`<div class="fill"><svg viewBox="-16 -16 32 34" aria-hidden="true">${coin(0,0,14,1)}</svg><svg ${id&&`id="${id}"`} viewBox="-16 -16 32 34" aria-hidden="true" style="--a:${100-from*100}%;clip-path:inset(${100-fr*100}% 0 0 0)">${coin(0,0,14,1)}</svg></div>`;
+const moons=n=>`<div class="moons" aria-hidden="true">${`<svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 10 3.500 7 7 0 0 0 20 14.500z" fill="#ffd84d" stroke="#b98a10" stroke-width="1.500" stroke-linejoin="round"/></svg>`.repeat(Math.min(14,n))}</div>`;
+const nextCard=(k,b)=>{const x=next(k,b);if(!x.y)return '';const f=five(k);
+return `<section class="next">${fillCoin(x.fr,x.fr,'nxc')}<div>${f?`<h2>${x.many>1?`Amanhã nascem ${x.many} moedas!`:x.n===1?'Amanhã nasce uma moeda!':'Sua moeda está crescendo'}</h2><div class="live" id="nxv"></div><p>${x.n===1?'Falta só 1 noite de sono.':`Faltam ${noites(x.n)} de sono.`}</p>${moons(x.n)}`:`<h2>Crescendo agora</h2><div class="live" id="nxv"></div><p>+ ${R(x.y)} caem na conta em <b id="nxt" style="white-space:nowrap"></b></p><p>Próxima moeda de R$ 1 em ${noites(x.n)}.</p>`}</div>${f?`<div class="way"><p>Quando o sol chegar na lua, você ganha <span style="white-space:nowrap">+ ${R(x.y)}</span></p><div class="track" aria-hidden="true"><i id="nxb"></i><svg class="moon" viewBox="0 0 44 44"><path d="M33 26A14 14 0 1 1 18 9a11 11 0 0 0 15 17z" fill="#ffd84d" stroke="#b98a10" stroke-width="2"/></svg><svg class="sun" id="nxs" viewBox="0 0 44 44"><path d="M22 3v38M3 22h38M8.500 8.500l27 27M35.500 8.500l-27 27" stroke="#f29a1f" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="22" r="12" fill="#ffd84d" stroke="#f29a1f" stroke-width="2"/><path d="M17 20v1M27 20v1M17 25q5 4 10 0" stroke="#7a4a00" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div></div>`:''}<button class="alt" style="grid-column:1/-1" data-a="look">Ver como está o fruto</button></section>`};
+function tick(){ // só mexe nos números, sem redesenhar a tela
+  const c=$('nxc');if(!c||!kid())return;const k=kid(),b=fold(k.id),x=next(k,b);c.style.clipPath=`inset(${100-x.fr*100}% 0 0 0)`;
+  if($('nxv')){const v=((b.t+b.f+x.y*elapsed())/100).toLocaleString('pt-BR',{minimumFractionDigits:6,maximumFractionDigits:6});$('nxv').innerHTML=S.hide?'•••••':`R$ ${v.slice(0,-4)}<small>${v.slice(-4)}</small>`;
+    const q=Math.max(0,Math.ceil((dayTs(dayOf(Date.now())+1)-Date.now())/1000));if($('nxt'))$('nxt').textContent=`${Math.floor(q/3600)}h ${String(Math.floor(q/60)%60).padStart(2,'0')}min ${String(q%60).padStart(2,'0')}s`}
+  if($('nxs')){const e=elapsed()*100+'%';$('nxs').style.left=$('nxb').style.width=e;
+    const g=app.querySelector('.scene g[transform^="translate(172"] .gr'),G=b.p+b.b,u=unit(G,1); // a moeda incompleta da árvore também enche ao vivo
+    if(g){const h=Math.max(1.5,30*Math.min(.97,(G%u+b.f+x.y*elapsed())/u));g.setAttribute('y',16-h);g.setAttribute('height',h)}}
+}
+setInterval(tick,1000);
+const first=k=>String(k?.name||'').split(' ')[0];
+const dias=n=>n+(n===1?' dia':' dias');
+
+let tt;const toast=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3000)};
+async function save(f,ok){try{await f();if(ok)toast(ok);return true}catch(e){toast(e.srv?e.message:'Não consegui salvar. Confira a internet e tente de novo.');return false}}
+const newTx=(o,ok)=>save(()=>db.collection('tx').doc().set({kid:S.kid,at:Date.now(),status:'ok',...o}),ok);
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const reais=c=>{const r=Math.floor(c/100),x=c%100;return [r||!x?r+(r===1?' real':' reais'):'',x?x+' centavos':''].filter(Boolean).join(' e ')};
+
+const seg=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" aria-pressed="${String(S[key])===String(v)}">${l}</button>`).join('')}</div>`;
+const pad=max=>`<div class="amt"><div class="big" aria-live="polite">${R(S.amt)}</div>${S.amt?'<button class="bad" data-a="zero">Apagar</button>':`<p style="padding:10px">Toque nas moedas e notas</p>`}</div>
+<div class="bills">${[[200,'#3d7fae'],[500,'#7b5aa6'],[1000,'#b93f45'],[2000,'#9a7000'],[5000,'#a5562a'],[10000,'#28707f']].map(([c,k])=>`<button style="background:${k}" data-add="${c}" ${S.amt+c>max?'disabled':''} aria-label="Nota de ${c/100} reais">${c/100}</button>`).join('')}</div>
+<div class="coins">${[5,10,25,50,100].map(c=>`<button class="${c===100?'r':''}" data-add="${c}" ${S.amt+c>max?'disabled':''} aria-label="Moeda de ${reais(c)}">${c===100?'R$ 1':c+'¢'}</button>`).join('')}</div>`;
+const brand=`<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><path d="M24 42V22" stroke="#003641" stroke-width="4" stroke-linecap="round"/><path d="M24 26C10 27 6 18 6 11c11-1 18 4 18 15z" fill="#7db61c"/><path d="M24 22c0-11 7-16 18-15 0 9-6 16-18 15z" fill="#00a091"/><path d="M13 42q11-9 22 0z" fill="#c9d200"/></svg><span>Banco Sementinha</span></div>`;
+const BICHO=[`<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect width="100" height="100" fill="#8fd9ee"/><circle cx="50" cy="53" r="37" fill="#c96f1e"/><circle cx="27" cy="29" r="9" fill="#c96f1e"/><circle cx="73" cy="29" r="9" fill="#c96f1e"/><circle cx="50" cy="55" r="26" fill="#ffc94d"/><circle cx="40" cy="50" r="3.800" fill="#2b1a0b"/><circle cx="60" cy="50" r="3.800" fill="#2b1a0b"/><ellipse cx="50" cy="64" rx="12" ry="9" fill="#fff0cf"/><path d="M45 58h10l-5 6z" fill="#7a3b12"/><path d="M50 64v3m0 0q-5 5-9 1m9-1q5 5 9 1" stroke="#7a3b12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,`<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect width="100" height="100" fill="#ffd9a8"/><path d="M24 22l16 12h20l16-12v36a26 28 0 0 1-52 0z" fill="#7b5ea7"/><ellipse cx="50" cy="74" rx="16" ry="16" fill="#d9c8f0"/><circle cx="38" cy="48" r="13" fill="#fff"/><circle cx="62" cy="48" r="13" fill="#fff"/><circle cx="39" cy="49" r="6" fill="#2a1d3f"/><circle cx="61" cy="49" r="6" fill="#2a1d3f"/><circle cx="41" cy="47" r="2" fill="#fff"/><circle cx="63" cy="47" r="2" fill="#fff"/><path d="M45 58h10l-5 9z" fill="#f59b23"/></svg>`];
+const face=k=>k.photo?`<img src="${esc(k.photo)}" alt="">`:BICHO[(k.order||0)%2];
+const nav=v=>`<nav class="nav" aria-label="Menu"><div class="w">${[['kid','home','Início'],['ext','list','Extrato'],['dep','dep','Depositar'],['goal','star','Sonho'],['door','exit','Sair']].map(([g,i,l])=>`<button data-go="${g}" ${g==='dep'?'class="mid"':''} ${g===v?'aria-current="page"':''}>${g==='dep'?`<i>${ic(i)}</i>`:ic(i)}${l}</button>`).join('')}</div></nav>`;
+const head=(t,back='kid')=>`<header class="top"><div class="w"><button data-go="${back}" aria-label="Voltar">${ic('back')}</button><b>${esc(t)}</b></div></header>`;
+const scene=(b,old)=>`<div class="scene">${tree(b,0,five(kid()),old)}</div>`;
+const WHY={comprar:'Compra',preciso:'Necessidade',quero:'Desejo',presentear:'Presente',doar:'Doação',sonho:'Sonho realizado'};
+const heart='<svg viewBox="0 0 100 100"><path d="M50 86C10 58 8 36 20 24c11-10 25-5 30 8 5-13 19-18 30-8 12 12 10 34-30 62z" fill="#d9442c"/></svg>',apple='<svg viewBox="0 0 100 100"><path d="M50 32C30 18 12 32 14 54c2 22 18 38 28 36 5-1 11-1 16 0 10 2 26-14 28-36 2-22-16-36-36-22z" fill="#d9442c"/><path d="M50 32q-1-12 5-20" stroke="#69411f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M56 20q12-14 26-8-8 14-26 8z" fill="#69a82b"/></svg>';
+const whys=(k,b)=>[['preciso',apple,'Eu preciso','Comida, remédio, escola'],['quero',dsvg('urso'),'Eu quero','Doce, brinquedo, enfeite'],['presentear',dsvg('pres'),'Dar um presente',''],['doar',heart,'Doar',''],...(k.goal&&b.t>=k.goal.price?[['sonho',dsvg(k.goal.icon),'Realizar meu sonho',esc(k.goal.name)]]:[])];
+const cls=t=>['comprar','preciso','quero'].includes(t.why||'comprar')?`<div class="seg" style="flex:1 0 100%">${[['preciso','Necessidade'],['quero','Desejo']].map(([v,l])=>`<button data-cls="${esc(t.id)}" data-w="${v}" aria-pressed="${t.why===v}">${l}</button>`).join('')}</div>`:'';
+const label=t=>t.type==='dep'?(t.to==='wallet'?'Depósito na carteira':'Depósito plantado'):t.type==='plant'?'Plantou da carteira':t.type==='yield'?'Dinheiro que nasceu':(WHY[t.why]||'Uso')+(t.note?': '+t.note:'');
+const field=(id,l,v,x='type="text"')=>`<label>${l}<input id="${id}" autocomplete="off" ${x} value="${esc(S.draft[id]??v)}"></label>`;
+const val=(id,v)=>S.draft[id]??v;
+const modeSel=(id,v)=>{v=val(id,v);return `<label>Tela<select id="${id}"><option value="visual" ${v==='visual'?'selected':''}>Desenho</option><option value="numeros" ${v==='numeros'?'selected':''}>Com números</option></select></label>`};
+
+const sample=k=>{const L=rulesOf(k).at(-1),y=daily({cpd:Math.max(0,parseFloat(String(val('kr-'+k.id,L.cpd)).replace(',','.'))||0),cap:cents(val('kc-'+k.id,L.cap/100))},1000);return `R$ 10,00 plantados rendem ${R(y)} por dia: ${R(y*5)} em 5 dias.`};
+const bye=(k,b)=>{const u=txs.filter(t=>t.kid===k.id&&t.type==='use'&&t.status==='ok'&&t.at>(k.seenUse||0)).pop();if(!u)return '';
+const o=fold(k.id,u.id),g=b.p+b.b,buy=u.why==='quero',care=u.why==='doar'||u.why==='presentear',out=o.p+o.b>g;
+return `<div class="over" role="dialog" aria-label="Dinheiro que saiu"><h1>${buy?`${R(u.amount)} apodreceram no chão`:u.why==='sonho'?'Sonho realizado!':u.why==='preciso'||!care?`${R(u.amount)} foram usados`:u.why==='doar'?`Você doou ${R(u.amount)}`:`Seu presente: ${R(u.amount)}`}</h1><div class="pic">${tree(b,0,five(k),out?{p:o.p,b:o.b,prev:o.p+o.b,sad:buy}:null)}</div><div class="sum" style="width:min(320px,80vw);text-align:left"><span>Tinha<br><strong style="font-size:22px">${R(b.t+u.amount)}</strong></span><span style="text-align:right">Ficou<br><strong style="font-size:22px">${R(b.t)}</strong></span></div><p style="max-width:300px">${buy?'Você escolheu um desejo. Se valeu a pena, tudo bem: agora é plantar para limpar o chão.':care?'Essas moedas foram cuidar de alguém. Nasceu uma flor no seu jardim.':u.why==='sonho'?'Você esperou, juntou e conseguiu. Por isso o chão continua limpo.':'Foi para o que era preciso. O chão continua limpo.'}</p><button class="lime" data-a="bye">${buy||!care&&u.why!=='sonho'?'Entendi':'Que bom!'}</button></div>`};
+const idade=at=>{const n=dayOf(Date.now())-dayOf(at||Date.now());return n?dias(n):'Nasceu hoje'};
+const close='<button class="alt" data-a="shut">Fechar</button>';
+const leaf='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#7db61c"/><path d="M22 34V14M13 22l9-9 9 9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function fruit(k,b){
+  if(S.fruit==null)return '';const g=b.p+b.b;let h='';
+  if(S.fruit==='bud'){const x=next(k,b);if(!x.y)return '';
+    const more=[100,200,500,1000,2000,5000].map(v=>[v,next(k,{...b,p:b.p+v})]).filter(([,q],i,l)=>q.n<x.n&&(!i||q.n<l[i-1][1].n)).slice(0,3);
+    const less=[100,200,500,1000,2000,5000].filter(v=>v<g).map(v=>{const c={w:0,b:b.b,p:b.p,f:b.f};take(c,v);return [v,c.p?next(k,c):{n:0}]}).filter(([,q],i,l)=>q.n>x.n&&(!i||q.n>l[i-1][1].n)).slice(0,2);
+    h=`<div class="hd">${fillCoin(x.fr,x.fr)}<div><h2>${x.fr>.75?'Quase pronto!':x.fr>.35?'Está crescendo bem':'Fruto novinho'}</h2><p>Já cresceu ${Math.floor(x.fr*100)}% de uma moeda de R$ 1.</p></div></div>
+<div class="age"><div>Idade<strong>${idade(b.since)}</strong></div><div>Fica pronto em<strong>${noites(x.n)}</strong>${day(dayTs(dayOf(Date.now())+x.n))}</div></div>${five(k)?moons(x.n):''}
+<div class="tip up">${leaf}<div><b>O que faz crescer mais rápido</b>${more.length?more.map(([v,q])=>`<p>Plantar mais ${R(v)} <b>${noites(q.n)}</b></p>`).join(''):`<p>${x.n===1?'Já está no máximo: é só dormir hoje.':'Plantar mais dinheiro na árvore.'}</p>`}</div></div>
+<div class="tip dn"><svg viewBox="-20 -18 40 38">${rotten(0,0,14,'')}</svg><div><b>O que atrasa ou derruba</b>${less.map(([v,q])=>`<p>Tirar ${R(v)} da árvore <b>${noites(q.n)}</b></p>`).join('')}<p>Tirar tudo <b>o fruto cai</b></p></div></div>
+<button class="go" data-go="dep">Plantar mais</button>`}
+  else{const i=+S.fruit,u=unit(g,five(k)),n=Math.floor(g/u);if(i>=n)return '';const bn=i>=n-Math.min(n,Math.floor(b.b/u));let e=(i+1)*u-1,at=0;for(const l of b.lots){at=l.at;if(e<l.a)break;e-=l.a}
+    h=`<div class="hd"><div class="fill"><svg style="filter:none;opacity:1" viewBox="-16 -16 32 34">${coin(0,0,14,bn,five(k)?(i+1)*u/100:'$')}</svg></div><div><h2>${bn?'Fruto que nasceu':'Moeda que você plantou'}</h2><p>Vale ${reais(u)} e está ${bn?'pronto':'pronta'}.</p></div></div>
+<div class="age"><div>Idade<strong>${idade(at).replace('Nasceu hoje',bn?'Nasceu hoje':'Plantada hoje')}</strong></div><div>${bn?'Nasceu em':'Plantada em'}<strong>${day(at)}</strong></div></div>
+<div class="tip up">${leaf}<div><b>${bn?'De onde veio':'O que ela faz'}</b><p>${bn?'Nasceu das moedas plantadas, porque você esperou.':`Toda noite ela ajuda a crescer mais ${R(now(k).cpd*u/100)}.`}</p></div></div>
+<div class="tip dn"><svg viewBox="-20 -18 40 38">${rotten(0,0,14,'')}</svg><div><b>O que derruba</b><p>Gastar. Se for só desejo, ela apodrece no chão.</p></div></div>`}
+  return `<div class="box" role="dialog" aria-label="Sobre o fruto"><div>${h}${close}</div></div>`}
+const V={
+setup(){return `<div class="door login"><div class="w in">${brand}<h1>Abrir o banco</h1><p style="text-align:center;max-width:320px">Crie a senha do gerente, com pelo menos 8 caracteres. Não use a senha do seu banco de verdade.</p><label>Senha do gerente<input id="npw" type="password" autocomplete="new-password" maxlength="72" style="font-size:20px!important;letter-spacing:0"></label><button class="lime" data-a="create">Abrir o banco</button></div></div>`},
+invite(){return `<div class="door login"><div class="w in">${brand}<h1>Aparelho novo</h1><p style="text-align:center;max-width:320px">Para entrar, abra neste aparelho o link de convite que o gerente enviou. É só na primeira vez.</p></div></div>`},
+door(){const k=who,foot=`<div class="foot"><button data-go="gate">${ic('key')}Gerência</button></div>`;
+if(!k)return `<div class="door login"><div class="w in">${brand}<h1>Entre na sua conta</h1><label>Número da conta<input id="acc" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"></label><button class="lime" data-a="acct">Continuar</button></div>${foot}</div>`;
+const sh=shake;shake=0;return `<div class="door login pw"><div class="w in">${brand}<span class="ava">${face(k)}</span><div style="text-align:center"><h1>${esc(k.name)}</h1><p>1º titular | Conta ${esc(S.acc)}</p></div>${k.pin?`<p style="font-size:18px;font-weight:700">Digite sua senha</p><div class="dots ${sh?'no':''}" role="status" aria-label="${pb.length} de 4 números digitados">${[0,1,2,3].map(i=>`<i class="${i<pb.length?'on':''}"></i>`).join('')}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<span></span><button data-k="0">0</button><button class="del" data-k="x">Apagar</button></div>`:'<p style="text-align:center;font-size:18px;max-width:300px">Primeiro acesso: peça ao gerente para criar sua senha.</p>'}<button class="lnk" data-a="other">Entrar com outra conta</button></div>${foot}</div>`},
+kid(){const k=kid(),b=fold(k.id),f=five(k),h=x=>S.hide?'•••••':R(x),ps=pend().filter(t=>t.kid===k.id),g=k.goal,u=unit(b.p+b.b,f),y=perDay(k,b.p);
+const born=b.days.filter(t=>t.at>(k.seen||0)).reduce((a,t)=>a+t.amount,0)+txs.filter(t=>t.kid===k.id&&t.type==='yield'&&t.status==='ok'&&t.at>(k.seen||0)).reduce((a,t)=>a+t.amount,0);
+return `<div class="${f?'kid5':''}"><header class="top"><div class="w">${brand}${'speechSynthesis' in window&&f?`<button data-a="speak" aria-label="Ouvir meu saldo">${ic('snd')}Ouvir</button>`:''}<button data-go="door" aria-label="Sair">${ic('exit')}</button></div></header><div class="strip"><div class="w"><span>Olá, ${esc(first(k))}</span><span>${S.auth==='mgr'?'Visão do gerente':`Conta ${conta(k)}`}</span></div></div>
+<section class="sal"><div class="w" style="padding-top:16px"><div class="who"><span class="ava" aria-hidden="true">${face(k)}</span><div><span>Saldo em conta</span><div class="bal"><div class="big">${h(b.t)}</div><button data-a="hide" aria-label="Mostrar ou esconder saldo">${ic('eye')}</button></div></div></div><div class="parts two"><div><span>Na árvore</span><strong>${h(b.p+b.b)}</strong></div><div><span>Na carteira</span><strong>${h(b.w)}</strong></div></div></div><div class="w" style="display:block"><div class="acts"><button data-go="dep"><i>${ic('dep')}</i>Depositar</button><button class="l" data-go="plant" ${b.w?'':'disabled'}><i>${ic('plant')}</i>Plantar</button><button data-go="use" ${b.t?'':'disabled'}><i>${ic('use')}</i>Usar</button><button data-go="time"><i>${ic('time')}</i>Futuro</button></div></div></section>
+${scene({...b,tap:1,fr:next(k,b).y?next(k,b).fr:null,grow:next(k,b).y?b.f+next(k,b).y*elapsed():null})}<div class="sheet"><main class="w stackv">
+${nextCard(k,b)}${b.rot?`<div class="dirt"><b>${reais(b.rot)} em frutas podres no chão</b><p>${b.rot/(b.rot+b.t)>.4?'Está tudo sujo e fedido! ':''}Cada real que você planta, ou que nasce, limpa um real de sujeira.</p></div>`:''}
+${ps.map(t=>`<div class="pend"><p><b>${t.type==='dep'?'Entregue ao gerente':'Peça ao gerente'}: ${R(t.amount)}</b><br>${esc(label(t))}</p><button class="bad" data-del="${esc(t.id)}">Cancelar</button></div>`).join('')}
+<button class="row" data-go="goal" style="text-align:left;border:2px solid var(--line);padding:12px 16px">${dsvg(g?g.icon:'pres','width="56"')}<div style="flex:1"><b>${g?esc(g.name):'Escolha um sonho'}</b>${g?`<div class="bar" style="height:14px;margin-top:6px"><i style="width:${Math.min(100,b.t/g.price*100)}%"></i></div><small>${b.t>=g.price?'Você já consegue!':`Faltam ${R(g.price-b.t)}`}</small>`:'<small>Para que você está juntando?</small>'}</div></button>
+${b.p+b.b?`<div><div class="key"><span>Moeda que você plantou</span><span class="n">Moeda que nasceu</span></div><p style="margin-top:6px">${f?`O maior número mostra quantos reais estão na árvore. ${u>100?`Cada moeda vale ${reais(u)}. `:''}A moeda incompleta ainda está crescendo. Toque nos frutos para saber mais.`:`Cada moeda da árvore vale ${reais(u)}. `}${f?'':`Até hoje nasceram ${R(b.yld)}.`}</p></div>`:`<p class="note">A terra está pronta. Deposite uma moeda e plante para a árvore nascer.</p>`}
+<section><h2>Últimas movimentações</h2>${list(k.id,4)}<button class="alt" style="margin-top:14px" data-go="ext">Ver extrato</button></section></main></div></div>${nav('kid')}${born&&S.auth!=='mgr'?'':fruit(k,b)}
+${born&&S.auth!=='mgr'?`<div class="over" role="dialog" aria-label="Rendimento">${S.tap<3?`<h1>${S.tap?['','Está abrindo…','Só mais um toque!'][S.tap]:'Tem novidade na sua árvore'}</h1><button class="bud" data-a="tap" aria-label="Tocar no broto"><svg viewBox="-50 -62 100 100"><g transform="scale(${1+S.tap*.3})">${budArt}</g></svg></button><p style="font-size:20px">Toque no broto</p>`:(()=>{const nc=Math.max(0,Math.floor((b.p+b.b)/100)-Math.floor(Math.max(0,b.p+b.b-born)/100)),x=next(k,b),to=((b.p+b.b)%100)/100;return `<h1>${nc>1?`Nasceram ${nc} moedas!`:nc?'Nasceu uma moeda!':'Sua moeda cresceu!'}</h1>${nc?`<div class="c">${Array.from({length:Math.min(12,nc)},(_,i)=>`<svg viewBox="-16 -16 32 34" style="width:${nc<4?90:52}px;animation-delay:${i*.15}s">${coin(0,0,14,1)}</svg>`).join('')}</div>`:fillCoin(to,Math.max(0,to-born/100))}<div class="big">+ ${R(born)}</div><p style="max-width:300px">${x.y?`${nc?'E a próxima já está crescendo. ':''}${x.n===1?'Falta 1 noite':`Faltam ${noites(x.n)}`} para a próxima moeda.`:'Esse dinheiro nasceu porque você esperou.'}</p><button class="lime" data-a="seen">Ver minha árvore</button>`})()}</div>`:S.auth==='mgr'?'':bye(k,b)}`},
+dep(){const k=kid(),b=fold(S.kid),x={...b};x[S.to==='wallet'?'w':'p']+=S.amt;if(S.to==='garden')x.rot=Math.max(0,x.rot-S.amt);const n0=next(k,b),n1=next(k,x),up=S.to==='garden'&&S.amt&&n1.y;return head('Depositar')+scene(x)+`<main class="w stackv">${pad(100000)}<div><h2 style="margin-bottom:8px">Onde colocar?</h2>${seg('to',[['garden','Plantar na árvore'],['wallet','Deixar na carteira']])}<p style="margin-top:8px">${S.to==='wallet'?'Na carteira ele fica parado, pronto para usar.':'Na árvore ele rende e nascem moedas novas.'}</p></div>${b.rot&&S.amt&&S.to==='garden'?`<p class="dirt"><b>${x.rot?`Limpa ${reais(b.rot-x.rot)} de sujeira do chão.`:'O chão fica limpinho!'}</b></p>`:''}${up?`<div class="note"><b>${n1.many>1?`Amanhã já nascem ${n1.many} moedas.`:`Próxima moeda em ${noites(n1.n)}${n0.y&&n0.n>n1.n?`, em vez de ${n0.n}`:''}.`}</b>${moons(n1.n)}</div>`:''}<button class="go" data-a="dep" ${S.amt?'':'disabled'}>${S.auth==='mgr'?'Depositar na conta':'Entregar ao gerente'}</button></main>`},
+plant(){const b=fold(S.kid),x={...b,w:Math.max(0,b.w-S.amt),p:b.p+S.amt,rot:Math.max(0,b.rot-S.amt)};return head('Plantar')+scene(x)+`<main class="w stackv"><p>Você tem <b>${R(b.w)}</b> na carteira. Quanto vai para a árvore?</p>${pad(b.w)}<button class="alt" data-a="all">Plantar tudo</button><button class="go" data-a="plant" ${S.amt&&S.amt<=b.w?'':'disabled'}>Plantar</button></main>`},
+use(){const k=kid(),b=fold(k.id),x={...b},pv={...b};take(pv,S.pv||0);take(x,S.amt);x.t=x.w+x.b+x.p;const g0=b.p+b.b,g1=x.p+x.b,cut=b.p-x.p,f=five(k),lost=Math.round((perDay(k,b.p)-perDay(k,x.p))*30),y1=perDay(k,x.p),back=y1?Math.ceil((g0-g1)/y1):0,buy=S.why==='quero',old={p:b.p,b:b.b,prev:Math.max(g1,pv.p+pv.b),sad:buy};S.pv=S.amt;if(buy)x.rot+=S.amt;if(S.amt&&(S.why==='doar'||S.why==='presentear'))x.gifts++;
+return head('Usar dinheiro')+scene(x,old)+`<main class="w stackv"><div class="sum note"><div>Hoje<br><strong style="font-size:22px">${R(b.t)}</strong></div><div style="text-align:right">Depois de usar<br><strong style="font-size:22px">${R(x.t)}</strong></div></div>
+${S.amt?g0>g1?`<div class="loss ${buy?'':'calm'}"><p><b>${reais(g0-g1)} ${g0-g1===100?'sai':'saem'} da árvore.</b> Para nascer tudo de novo:</p>${y1?`<div class="big">${noites(back)}</div>${f?moons(back)+(back>14?`<p>e mais ${back-14} luas</p>`:''):''}`:'<div class="big">nunca</div><p>Sem moeda plantada, não nasce moeda nova.</p>'}${!f&&lost?`<p>E deixam de nascer ${R(lost)} em 30 dias.</p>`:''}</div>`:'<p><b>Sai só da carteira. A árvore não muda.</b></p>':''}
+${pad(b.t)}<div><h2 style="margin-bottom:8px">Para quê?</h2><div class="why">${whys(k,b).map(([v,i,l,e])=>`<button data-set="why" data-v="${v}" aria-pressed="${S.why===v}">${i}<span>${l}${e?`<small>${e}</small>`:''}</span></button>`).join('')}</div>${S.why==='quero'?'<p class="dirt" style="margin-top:10px">Desejo vira fruta podre no chão. Pode escolher, mas depois tem que plantar para limpar.</p>':''}</div>${f?'':field('what','O que é? (opcional)','','type="text" maxlength="40"')}${S.amt?`<button class="lime" style="font-size:18px" data-go="kid">${g0>g1?'Deixar na árvore':'Guardar para depois'}</button><button class="hold" id="hold" ${S.amt<=b.t&&S.why?'':'disabled'}><span>${S.why?`Segure 3 segundos para tirar ${R(S.amt)}`:'Escolha acima: preciso ou quero?'}</span></button>`:''}</main>`},
+time(){const f=five(kid());return head('Máquina do tempo')+`<div id="fut"></div><main class="w stackv"><label><span id="wkl"></span><input type="range" id="wk" min="0" max="60" value="${S.wk}"></label>${f?'':`<div><h2 style="margin-bottom:8px">Plantar mais toda semana</h2>${seg('add',[0,200,500,1000].map(c=>[c,c?'R$ '+c/100:'Nada']))}</div><div><h2 style="margin-bottom:8px">E se eu gastar hoje?</h2>${seg('cut',[0,1000,2000,5000].map(c=>[c,c?'R$ '+c/100:'Nada']))}</div>`}<div id="fut2" class="stackv" style="padding:0"></div></main>`},
+goal(){const k=kid(),b=fold(k.id),g=k.goal;if(g&&S.sure!=='goal'){const pc=Math.min(100,Math.floor(b.t/g.price*100)),y=perDay(k,b.p),n=y?Math.ceil((g.price-b.t)/y):0;
+return head('Meu sonho')+`<main class="w stackv" style="text-align:center"><h1>${esc(g.name)}</h1><div class="dream">${dsvg(g.icon)}${dsvg(g.icon,`style="clip-path:inset(${100-pc}% 0 0 0)"`)}</div><p class="big">${pc}%</p><p>${R(b.t)} de ${R(g.price)}</p><p class="note">${pc>=100?'Você juntou o suficiente. Pode realizar agora ou deixar a árvore crescer mais.':five(k)?'A cada depósito o sonho ganha cor.':n?`Sem depositar mais nada, só com o rendimento, chega em ${dias(n)}. Depositando, chega antes.`:'Plante dinheiro para descobrir em quantos dias chega.'}</p><button class="alt" data-sure="goal">Trocar de sonho</button></main>${nav('goal')}`}
+return head('Meu sonho')+`<main class="w stackv"><h1>Para que você está juntando?</h1><div class="dreams">${Object.keys(D).map(i=>`<button data-set="icon" data-v="${i}" aria-pressed="${S.icon===i}" aria-label="${D[i][0]}">${dsvg(i)}</button>`).join('')}</div>${field('gn','Nome do sonho',D[S.icon][0],'type="text" maxlength="30"')}<h2>Quanto custa?</h2>${pad(1000000)}<button class="go" data-a="goal" ${S.amt?'':'disabled'}>Guardar sonho</button></main>${nav('goal')}`},
+ext(){return head('Extrato')+`<main class="w stackv"><h1>Extrato</h1><div>${list(S.kid,500)}</div></main>${nav('ext')}`},
+gate(){return head('Gerência','door')+`<main class="w stackv" style="max-width:420px"><h1>Só para o gerente</h1><label>Senha do gerente<input id="pin" type="password" maxlength="72" autocomplete="current-password" style="width:100%;font-size:20px;min-height:52px;border:2px solid #9dbab8;border-radius:10px;padding:8px 12px"></label><button class="go" data-a="enter">Entrar</button></main>`},
+mgr(){const ps=pend(),all=kids.map(k=>[k,fold(k.id)]),T=all.reduce((a,[,b])=>a+b.t,0),Y=all.reduce((a,[,b])=>a+b.yld,0),mes=all.reduce((a,[k,b])=>a+perDay(k,b.p)*30,0),hist=txs.filter(t=>t.status==='ok').slice(-40).reverse();
+return head('Gerência','door')+`<section class="sal"><div class="w" style="padding-top:8px"><div><span>O cofre de verdade precisa ter</span><div class="big">${R(T)}</div></div><div class="parts"><div><span>Já nasceu, por sua conta</span><strong>${R(Y)}</strong></div></div></div></section><main class="w stackv">
+<section><h2>Pedidos</h2>${ps.length?ps.map(t=>{const k=kids.find(k=>k.id===t.kid),no=t.type==='use'&&t.amount>fold(t.kid).t;return `<div class="row" style="flex-wrap:wrap"><div style="flex:1 1 200px"><b>${esc(k?.name)}: ${R(t.amount)}</b><small>${esc(label(t))}. ${no?'Saldo insuficiente.':t.type==='dep'?'Receba o dinheiro.':'Entregue o dinheiro na mão.'}</small></div><button class="bad" data-del="${esc(t.id)}">Recusar</button><button class="lime" data-ok="${esc(t.id)}" ${no?'disabled':''}>Aprovar</button>${t.type==='use'?cls(t):''}</div>`}).join(''):'<p style="color:var(--soft);margin-top:6px">Nenhum pedido esperando.</p>'}</section>
+<section class="stackv" style="padding:0"><div><h2>Contas e senhas</h2><p>Só você vê as duas contas. Cada criança entra com o número e a senha dela.</p></div>${kids.map(k=>`<div class="card"><div class="acc"><span class="ava">${face(k)}</span><div><h3>${esc(k.name)}</h3><p>Conta <b>${conta(k)}</b>. ${k.pin?'Senha criada.':'<b style="color:var(--coral)">Falta criar a senha.</b>'}</p></div></div><div class="g2">${field('pw-'+k.id,k.pin?'Nova senha':'Criar senha','','type="tel" inputmode="numeric" maxlength="4" placeholder="4 números"')}<button class="${k.pin?'alt':'go'}" data-pw="${esc(k.id)}">Salvar senha</button></div><button class="alt" data-kid="${esc(k.id)}">Abrir a conta de ${esc(first(k))}</button><label class="alt" style="cursor:pointer;text-align:center;display:block;border-radius:12px">Trocar foto<input type="file" accept="image/*" data-foto="${esc(k.id)}" style="position:absolute;opacity:0;width:1px;height:1px"></label>${k.photo?`<button class="alt" data-semfoto="${esc(k.id)}">Voltar para o desenho</button>`:''}</div>`).join('')}</section>
+<section class="stackv" style="padding:0"><div><h2>Convidar aparelho</h2><p>Envie este link só para a família. Ele autoriza o aparelho; depois ainda é preciso conta e senha.</p></div><div class="card"><input id="cv" type="text" readonly value="${esc(location.origin+location.pathname+'#convite='+convite)}"><button class="go" data-a="copy">Copiar convite</button><button class="${S.sure==='cv'?'go':'bad'}" ${S.sure==='cv'?'data-a="newcv"':'data-sure="cv"'}>${S.sure==='cv'?'Confirmar: desconectar os outros aparelhos':'Cancelar este convite e desconectar os aparelhos'}</button></div></section>
+<section class="stackv" style="padding:0"><div><h2>Rendimento automático</h2><p>Cai todo dia à meia-noite. Com o que está plantado hoje, custa a você <b>${R(mes)}</b> em 30 dias.</p></div>${all.map(([k,b])=>`<div class="card"><div class="sum"><h3>${esc(k.name)}</h3><strong>${R(b.t)}</strong></div><p>Plantado ${R(b.p)}, nascido ${R(b.b)}, na carteira ${R(b.w)}.</p><p><b>Nascem ${R(perDay(k,b.p))} por dia.</b></p></div>`).join('')}</section>
+<section class="stackv" style="padding:0"><div><h2>Regras de cada conta</h2><p>Uma regra nova vale a partir de amanhã. O que já nasceu não muda.</p></div>${kids.map(k=>`<div class="card"><div class="g2">${field('kn-'+k.id,'Nome',k.name,'type="text" maxlength="20"')}${modeSel('km-'+k.id,k.mode)}${field('kr-'+k.id,'Centavos por dia, a cada R$ 1',rulesOf(k).at(-1).cpd,'type="number" min="0" max="100" step="0.5" inputmode="decimal"')}${field('kc-'+k.id,'Limite por dia em R$ (0 = sem)',rulesOf(k).at(-1).cap/100,'type="number" min="0" step="0.5" inputmode="decimal"')}</div><p id="kp-${esc(k.id)}">${sample(k)}</p><button class="alt" data-savekid="${esc(k.id)}">Salvar regras</button></div>`).join('')}<div class="g2" style="align-items:end">${field('nc','Nova senha do gerente','','type="password" maxlength="72" autocomplete="new-password"')}<button class="alt" data-a="code">Trocar senha</button></div><button class="alt" data-a="addkid">Abrir outra conta</button></section>
+<section><h2>Histórico</h2>${hist.length?hist.map(t=>{const s=S.sure==='x'+t.id,k=kids.find(k=>k.id===t.kid);return `<div class="row" style="flex-wrap:wrap"><div><b>${esc(k?.name)}</b><small>${day(t.at)}, ${esc(label(t))}</small></div><strong>${R(t.amount)}</strong><button class="bad" ${s?`data-undo="${esc(t.id)}"`:`data-sure="x${esc(t.id)}"`}>${s?'Confirmar':'Estornar'}</button>${t.type==='use'?cls(t):''}</div>`}).join(''):'<p style="color:var(--soft);margin-top:6px">Os lançamentos aprovados aparecem aqui.</p>'}</section>
+<details><summary>Roteiro do gerente</summary><ul><li><b>Toda semana, 10 minutos:</b> conte o dinheiro juntos, coloque no pote as moedas que nasceram e olhe a árvore.</li><li><b>Com o pequeno:</b> pergunte “a árvore ficou maior ou menor?”. Use moedas de verdade sobre a mesa e acrescente a moeda que nasceu.</li><li><b>Com a mais velha:</b> peça que ela preveja o rendimento da semana e use o Futuro antes de cada compra.</li><li><b>Gastar não é errado.</b> Se a compra foi pensada, comemore. O objetivo é escolher bem, não acumular.</li><li><b>Depósito pela criança</b> vira pedido: conte o dinheiro e aprove. Para creditar na hora, abra a conta dela por aqui e deposite.</li><li><b>Preciso ou quero?</b> A criança escolhe e você confere antes de aprovar. Se discordar, conversem e troque ali mesmo. Desejo suja o chão; necessidade, doação, presente e sonho realizado, não.</li><li><b>Inclua doar e presentear.</b> Dinheiro serve para cuidar da vida e das pessoas.</li><li><b>Não pague por carinho nem por tarefa básica da casa.</b></li><li><b>Conte a verdade à mais velha:</b> este banco rende muito mais do que um banco real, para dar tempo de ver crescer.</li></ul></details></main>`}
+};
+const pend=()=>txs.filter(t=>t.status==='wait');
+function list(id,n){const all=[...txs.filter(t=>t.kid===id&&t.status==='ok'),...fold(id).days].sort((a,b)=>a.at-b.at),m=[];
+for(const t of all){const q=m.at(-1);if(t.type==='yield'&&q?.type==='yield'){q.amount+=t.amount;q.end=t.at}else m.push({...t})}
+const l=m.slice(-n).reverse();return l.length?l.map(t=>`<div class="row"><div><b>${esc(label(t))}</b><small>${t.end?`De ${day(t.at)} a ${day(t.end)}`:day(t.at)}</small></div><strong class="${t.type==='use'?'':'plus'}">${t.type==='use'?'− ':t.type==='plant'?'':'+ '}${R(t.amount)}</strong></div>`).join(''):'<p style="color:var(--soft);margin-top:6px">Seus depósitos vão aparecer aqui.</p>'}
+
+function future(){ // atualiza sem recriar o controle deslizante
+  const k=kid(),b=fold(k.id),f=five(k),ex=!(b.p+b.b),z=ex?{w:0,b:0,p:1000}:{w:0,b:b.b,p:b.p},c={...z},cut=Math.min(f?0:S.cut,z.p+z.b),add=f?0:S.add,n=Math.min(60,S.wk);take(c,cut);
+  const at=(o,d)=>{const g=grow(k,o.p,o.b,d,add);return {...g,t:g.put+g.born}},E=at(c,n),put=E.put+c.b,end=E.t,mx=Math.max(end,1);
+  $('fut').innerHTML=scene({w:0,p:E.put,b:E.born});
+  $('wkl').textContent=n?`Daqui a ${dias(n)}`:'Hoje';
+  const pts=[0,10,20,30,40,50,60].map(d=>[d,at(c,d).t,at(c,d).put+c.b]),top=pts[6][1]||1,keep=at(z,n).t;
+  $('fut2').innerHTML=`${ex?'<p>Exemplo com R$ 10,00 plantados, porque sua árvore ainda está vazia.</p>':''}
+<div><div class="sum"><span>Parado no cofrinho</span><strong>${R(put)}</strong></div><div class="bar"><i style="width:${put/mx*100}%"></i></div></div>
+<div><div class="sum"><span>Plantado</span><strong>${R(end)}</strong></div><div class="bar"><i style="width:${put/mx*100}%"></i><i style="width:${(end-put)/mx*100}%"></i></div></div>
+<p><b>${end>put?`Nascem ${R(end-put)} só por esperar.`:'Arraste para viajar no tempo.'}</b>${cut&&n?` Gastar ${R(cut)} hoje deixa você com ${R(keep-end)} a menos nessa data.`:''}</p>
+${f?'':`<div><h2 style="margin-bottom:10px">Os próximos 60 dias</h2><div class="cols">${pts.map(([w,e,p])=>`<div>${R(e).replace('R$\u00a0','').replace(/,\d+$/,'')}<i style="height:${(e-p)/top*110}px"></i><i style="height:${p/top*110}px"></i>${w||'Hoje'}</div>`).join('')}</div><div class="key" style="margin-top:10px"><span>Já é seu ou você vai colocar</span><span class="n">Vai nascer</span></div></div><p class="note">Conta: cada R$ 1 plantado rende ${String(now(k).cpd).replace('.',',')} centavos por dia${now(k).cap?`, até ${R(now(k).cap)} por dia`:''}. Um banco de verdade rende bem menos, por isso lá o tempo precisa ser maior.</p>`}`;
+}
+function render(){
+  dirty=false;
+  if(phase!=='ok'){app.innerHTML=phase==='load'?`<div class="door"><div class="w stackv"><h1>Banco Sementinha</h1><p>${esc(err||'Abrindo o cofre…')}</p></div></div>`:V[phase]();return}
+  if(!S.auth){if(S.view!=='gate')S.view='door';app.innerHTML=V[S.view]();return}
+  if(!ready.kids)return;
+  if(['kid','dep','plant','use','time','goal','ext'].includes(S.view)&&(!kid()||S.auth!=='mgr'&&S.auth!==S.kid)||S.view==='mgr'&&S.auth!=='mgr')S.view=S.auth==='mgr'?'mgr':'kid';
+  app.innerHTML=V[S.view]();if(S.view==='time')future();tick();
+}
+const go=v=>{if(v==='door'){if(S.auth==='mgr'&&S.view!=='mgr')v='mgr';else{if(S.auth)leave()}}pb='';S.view=v;S.amt=0;S.tap=0;S.pv=0;S.why='';S.fruit=null;S.sure='';S.draft={};if(v==='dep')S.to='garden';if(v==='time'){S.add=0;S.cut=0}render();scrollTo(0,0)};
+const lazy=()=>{const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)&&app.contains(a))dirty=true;else render()};
+addEventListener('focusout',()=>setTimeout(()=>{if(dirty)lazy()},250));
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='wk'){S.wk=+t.value;future()}else if(t.id&&t.id!=='pin'&&t.id!=='acc'){S.draft[t.id]=t.value;const m=/^k[rc]-(.+)/.exec(t.id);if(m)$('kp-'+m[1]).textContent=sample(kids.find(k=>k.id===m[1]))}});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pin')A.enter();if(e.key==='Enter'&&e.target.id==='acc')A.acct();if(/^[0-9]$/.test(e.key)&&S.view==='door'&&S.acc)app.querySelector(`[data-k="${e.key}"]`)?.click();if(e.key==='Enter'&&e.target.dataset?.f){S.fruit=e.target.dataset.f;render()}if(e.key==='Escape'&&S.fruit!=null)A.shut()});
+
+const A={
+ zero(){S.amt=0;render()},hide(){S.hide=!S.hide;render()},all(){S.amt=fold(S.kid).w;render()},
+ speak(){const b=fold(S.kid);say(`${first(kid())}, você tem ${reais(b.t)}. ${b.p+b.b?reais(b.p+b.b)+' na árvore. ':''}${b.w?reais(b.w)+' na carteira. ':''}${next(kid(),b).y?(next(kid(),b).n===1?'Falta uma noite':'Faltam '+noites(next(kid(),b).n).replace(/^2 /,'duas '))+' para nascer a próxima moeda.':''}${b.rot?' Tem '+reais(b.rot)+' em frutas podres no chão. Plante para limpar.':''}`)},
+ async copy(){try{await navigator.clipboard.writeText($('cv').value);toast('Convite copiado.')}catch(e){$('cv').select();toast('Selecione e copie o link.')}},
+ async newcv(){S.sure='';await save(async()=>{await api('convite');await pull()},'Convite novo criado.')},
+ shut(){S.fruit=null;render()},look(){S.fruit='bud';render()},
+ bye(){return save(()=>db.doc('kids/'+S.kid).update({seenUse:Math.max(Date.now(),...txs.map(t=>t.at))}))},
+ tap(){S.tap++;render()},
+ seen(){S.tap=0;return save(()=>db.doc('kids/'+S.kid).update({seen:Math.max(Date.now(),...txs.map(t=>t.at))}))},
+ async create(){const pw=$('npw').value;if(pw.length<8)return toast('Use pelo menos 8 caracteres.');try{await api('setup',{token:setupTk,pw});history.replaceState(null,'',location.pathname);phase='ok';S.auth='mgr';await enterAs('mgr')}catch(e){toast(e.message)}},
+ async dep(){if(await newTx({type:'dep',amount:S.amt,to:S.to},S.auth==='mgr'?'Depósito na conta!':'Agora entregue o dinheiro ao gerente.'))go('kid')},
+ async plant(){if(await newTx({type:'plant',amount:S.amt},'Plantado!'))go('kid')},
+ async use(){if(!S.why||!S.amt)return;if(await newTx({type:'use',amount:S.amt,why:S.why,note:String(val('what','')).trim(),status:'wait'},'Pedido enviado ao gerente.'))go('kid')},
+ async goal(){const g={icon:S.icon,name:String(val('gn',D[S.icon][0])).trim()||D[S.icon][0],price:S.amt};if(await save(()=>db.doc('kids/'+S.kid).update({goal:g}),'Sonho guardado.'))go('goal')},
+ async enter(){try{await api('mlogin',{pw:$('pin').value});S.auth='mgr';await enterAs('mgr')}catch(e){if($('pin'))$('pin').value='';toast(e.message)}},
+ async acct(){const v=$('acc').value.trim().padStart(4,'0');if(await lookup(v)){mem.set(v);render()}},
+ other(){S.acc=null;who=null;pb='';mem.set(null);render()},
+ async code(){const c=String(val('nc','')).trim();if(c.length<8)return toast('Use pelo menos 8 caracteres.');if(await save(()=>db.doc('config/banco').update({code:c}),'Senha trocada.')){delete S.draft.nc;render()}},
+ addkid(){save(()=>db.collection('kids').doc().set({name:'Nova conta',mode:'visual',rules:[{from:0,cpd:2,cap:0}],goal:null,seen:0,order:kids.length}),'Conta aberta. Crie a senha e ajuste o nome.')}
+};
+let busy=false,ht=0;
+const letGo=()=>{clearTimeout(ht);ht=0;const h=$('hold');if(h?.classList.contains('on')){h.classList.remove('on');h.firstChild.textContent=`Segure 3 segundos para tirar ${R(S.amt)}`}};
+const spend=async()=>{ht=0;if(busy)return;busy=true;try{await A.use()}finally{busy=false}};
+app.addEventListener('pointerdown',e=>{const h=e.target.closest('#hold');if(!h||h.disabled||busy)return;h.classList.add('on');h.firstChild.textContent='Tirando… solte para desistir';clearTimeout(ht);ht=setTimeout(spend,3000)});
+for(const n of['pointerup','pointercancel','blur'])addEventListener(n,letGo);
+app.addEventListener('contextmenu',e=>{if(e.target.closest('#hold'))e.preventDefault()});
+app.addEventListener('click',async e=>{
+  const fr=e.target.closest('[data-f]');if(fr){S.fruit=fr.dataset.f;return render()}
+  if(e.target.classList.contains('box'))return A.shut();
+  const t=e.target.closest('button');if(!t||busy)return;const d=t.dataset;
+  if(t.id==='hold'){if(e.detail===0)spend();return}
+  if(d.go)return go(d.go);
+  if(d.kid){if(S.auth!=='mgr')return;S.kid=d.kid;return go('kid')}
+  if(d.k){if(d.k==='x'){pb=pb.slice(0,-1);return render()}if(pb.length>3)return;pb+=d.k;if(pb.length<4)return render();
+    busy=true;try{const j=await api('login',{acc:S.acc,pin:pb});pb='';S.auth=S.kid=j.kid;await enterAs('kid')}catch(e){pb='';shake=1;toast(e.message);render()}finally{busy=false}return}
+  if(d.add){S.amt+=+d.add;return render()}
+  if(d.set){S[d.set]=isNaN(d.v)?d.v:+d.v;if(d.set==='icon')delete S.draft.gn;return render()}
+  if(d.sure){S.sure=d.sure;S.amt=0;return render()}
+  busy=true;t.disabled=true;
+  try{
+    if(d.a)await A[d.a]();
+    else if(d.del)await save(()=>db.doc('tx/'+d.del).delete(),'Pedido cancelado.');
+    else if(d.ok)await save(()=>db.doc('tx/'+d.ok).update({status:'ok',at:Date.now()}),'Aprovado.');
+    else if(d.pw){const i='pw-'+d.pw,v=String(val(i,'')).trim();if(!/^\d{4}$/.test(v))toast('A senha precisa ter 4 números.');else if(await save(()=>db.doc('kids/'+d.pw).update({pin:v}),'Senha salva.'))delete S.draft[i]}
+    else if(d.semfoto)await save(()=>db.doc('kids/'+d.semfoto).update({photo:null}),'Desenho de volta.');
+    else if(d.cls)await save(()=>db.doc('tx/'+d.cls).update({why:d.w}),d.w==='quero'?'Marcado como desejo.':'Marcado como necessidade.');
+    else if(d.undo){const x=txs.find(t=>t.id===d.undo);S.sure='';if(x&&fold(x.kid,x.id).bad)toast('Não dá para estornar: esse dinheiro já foi usado depois.');else await save(()=>db.doc('tx/'+d.undo).delete(),'Lançamento estornado.')}
+    else if(d.savekid){const i=d.savekid,k=kids.find(k=>k.id===i),cpd=Math.min(100,Math.max(0,parseFloat(String(val('kr-'+i,rulesOf(k).at(-1).cpd)).replace(',','.'))||0)),cap=cents(val('kc-'+i,rulesOf(k).at(-1).cap/100)),L=rulesOf(k).at(-1),from=dayOf(Date.now())+1,rules=L.cpd===cpd&&L.cap===cap?rulesOf(k):[...rulesOf(k).filter(r=>r.from<from),{from,cpd,cap}];if(await save(()=>db.doc('kids/'+i).update({name:String(val('kn-'+i,k.name)).trim()||k.name,mode:val('km-'+i,k.mode),rules}),'Regras salvas.'))for(const p of['kn-','km-','kr-','kc-'])delete S.draft[p+i]}
+  }finally{busy=false;t.disabled=false;lazy()}
+});
+
+let today=dayOf(Date.now());setInterval(()=>{const d=dayOf(Date.now());if(d!==today){today=d;lazy()}if(S.auth&&Date.now()-seen>3e5){go('door');if(S.auth)go('door');toast('Sessão encerrada por segurança.')}},30000);
+for(const n of['pointerdown','keydown'])addEventListener(n,()=>seen=Date.now(),true);
+// --- ligação com o servidor
+const SB='https://enszinyoibjtkyuacgun.supabase.co',KEY='sb_publishable_Ht_MhHptJ2Cc4e0TVgO8qg_wgXxrwjO';let phase='load',who=null,convite='',rev=0,setupTk='';
+const KV={g(s,k){try{return s().getItem(k)||''}catch(e){return ''}},s(s,k,v){try{v?s().setItem(k,v):s().removeItem(k)}catch(e){}}},LS=()=>localStorage,SS=()=>sessionStorage;
+async function api(a,d={}){const body=JSON.stringify({a,d,dev:KV.g(LS,'bs-dev'),ses:KV.g(SS,'bs-ses')});if(a==='logout')KV.s(SS,'bs-ses');
+  const r=await fetch(SB+'/rest/v1/rpc/banco',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body});if(!r.ok)throw new Error('Sem resposta do cofre.');
+  const j=await r.json();if(j.erro){const e=new Error(j.erro);e.srv=j.code;throw e}if(j.dev)KV.s(LS,'bs-dev',j.dev);if(typeof j.ses==='string')KV.s(SS,'bs-ses',j.ses);return j}
+async function pull(){const j=await api('state',{rev});if(j.same||!S.auth)return;rev=j.rev;convite=j.convite;
+  kids=j.kids.sort((a,b)=>a.order-b.order);txs=j.tx.sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));cfg={};ready={kids:1,tx:1,cfg:1};lazy()}
+const w=async(m,path,d)=>{await api('write',{m,path,d});await pull()};
+db={doc:p=>({set:d=>w('set',p,d),update:d=>w('update',p,d),delete:()=>w('delete',p)}),collection:c=>({doc:()=>({set:d=>w('set',c+'/novo',d)})})};
+const wipe=()=>{S.auth=null;S.kid=null;S.draft={};kids=[];txs=[];ready={};rev=0;convite=''};
+function leave(){wipe();api('logout').catch(()=>{});if(!who&&mem.get())lookup(mem.get(),1).then(render)}
+async function enterAs(v){seen=Date.now();rev=0;await pull();go(v)}
+async function lookup(acc,quiet){try{const j=await api('who',{acc});S.acc=acc;who={name:j.first,photo:j.photo,order:j.order,pin:j.pin};return true}catch(e){who=null;S.acc=null;if(!quiet)toast(e.message);return false}}
+setInterval(()=>{if(S.auth&&!document.hidden&&!busy)pull().catch(e=>{if(e.srv===401){wipe();S.view='door';render();toast('Entre na conta de novo.')}})},8000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.auth)pull().catch(()=>{})});
+app.addEventListener('change',async e=>{const id=e.target.dataset?.foto,f=e.target.files?.[0];if(!id||!f)return;
+  try{const b=await createImageBitmap(f),n=Math.min(b.width,b.height),c=document.createElement('canvas');c.width=c.height=320;
+    c.getContext('2d').drawImage(b,(b.width-n)/2,Math.max(0,(b.height-n)*.4),n,n,0,0,320,320);e.target.blur();
+    await save(()=>db.doc('kids/'+id).update({photo:c.toDataURL('image/jpeg',.85)}),'Foto trocada.')}catch(x){toast('Não consegui abrir essa foto.')}});
+(async()=>{render();try{
+  const h=new URLSearchParams(location.hash.slice(1)),st=await api('status');
+  if(st.setup){setupTk=h.get('setup')||'';phase='setup';return render()}
+  if(!st.device&&h.get('convite')){try{await api('invite',{code:h.get('convite')});st.device=true}catch(e){toast(e.message)}}
+  if(location.hash)history.replaceState(null,'',location.pathname);
+  if(!st.device){phase='invite';return render()}
+  phase='ok';if(mem.get())await lookup(mem.get(),1);
+  if(st.ses){S.auth=st.ses.role==='mgr'?'mgr':st.ses.kid;S.kid=st.ses.kid;await enterAs(st.ses.role==='mgr'?'mgr':'kid')}else render()
+}catch(e){err='Não consegui abrir o cofre. Confira a internet e abra a página de novo.';render()}})();
+}
+</script></body></html>
