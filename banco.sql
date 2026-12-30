@@ -1,4 +1,4 @@
--- Banco Sementinha: dados em schema fechado; a página só alcança a função public.banco.
+-- Banco Futuro: dados em schema fechado; a página só alcança a função public.banco.
 create schema if not exists extensions;
 create extension if not exists pgcrypto with schema extensions;
 create schema banco;

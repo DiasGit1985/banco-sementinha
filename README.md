@@ -1,4 +1,4 @@
-# Banco Sementinha
+# Banco Futuro
 
 Banco de brincadeira para crianças aprenderem a poupar, plantar e esperar o dinheiro crescer.
 
