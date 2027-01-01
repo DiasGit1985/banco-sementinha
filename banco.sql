@@ -11,6 +11,10 @@ create index tx_kid on banco.tx(kid);
 create table banco.bolso(id text primary key, kid text not null references banco.kids(id), data jsonb not null);
 create index bolso_kid on banco.bolso(kid);
 alter table banco.bolso enable row level security;
+-- meu negócio: empréstimos (emp), contas a pagar (conta) e produtos (prod); as vendas ficam em bolso
+create table banco.neg(id text primary key, kid text not null references banco.kids(id), data jsonb not null);
+create index neg_kid on banco.neg(kid);
+alter table banco.neg enable row level security;
 create table banco.devices(h text primary key, at timestamptz not null default now());
 create table banco.sessions(h text primary key, dev text not null references banco.devices(h) on delete cascade, role text not null, kid text references banco.kids(id), exp timestamptz not null);
 create index sessions_dev on banco.sessions(dev);
@@ -43,6 +47,47 @@ begin insert into banco.tries(k,n) values(x,1) on conflict(k) do update set n=ba
 create function banco.login(dv text, r text, kd text) returns text language plpgsql set search_path='' as $$
 declare t text:=banco.token(24); begin insert into banco.sessions values(banco.h(t),dv,r,kd,now()+interval '30 min'); return t; end $$;
 
+-- data AAAA-MM-DD válida, ou null
+create function banco.dt(s text) returns text language plpgsql immutable set search_path='' as $$
+begin if s is null or s !~ '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' then return null; end if; perform make_date(substr(s,1,4)::int,substr(s,6,2)::int,substr(s,9,2)::int); return s; exception when others then return null; end $$;
+create function banco.wneg(m text, i text, d jsonb, me text, mgr boolean) returns void language plpgsql set search_path='' as $$
+declare kd text; ty text; t jsonb; r record; op text:=coalesce(d->>'op',''); p bigint; a bigint; b bigint; c bigint; nm text:=left(btrim(coalesce(d->>'nome','')),40); pg jsonb;
+begin
+ if m='set' then kd:=case when mgr then d->>'kid' else me end; ty:=d->>'tipo';
+ else select * into r from banco.neg where id=i for update; if not found or (not mgr and r.kid<>me) then perform banco.no('Não permitido.',403); end if; kd:=r.kid; t:=r.data; ty:=t->>'tipo'; end if;
+ if not exists(select 1 from banco.kids where id=kd and (mgr or data->'neg'='true')) then perform banco.no('Não permitido.',403); end if;
+ if ty is null or ty not in('emp','conta','prod') then perform banco.no('Pedido inválido.'); end if;
+ if m='set' then
+  if ty='emp' and not mgr then perform banco.no('Só o gerente.',403); end if;
+  perform pg_advisory_xact_lock(hashtext('banco:neg:'||kd));
+  if (select count(*) from banco.neg where kid=kd)>=1000 or (select count(*) from banco.neg where kid=kd and (data->>'at')::bigint>banco.ms()-86400000)>=100 then perform banco.no('Muitos registros hoje. Tente amanhã.',429); end if;
+  t:=jsonb_build_object('tipo',ty,'kid',kd,'at',banco.ms()); op:='edita';
+ elsif m='delete' then if ty='emp' and not mgr then perform banco.no('Só o gerente.',403); end if; delete from banco.neg where id=i; return;
+ elsif m<>'update' then perform banco.no('Pedido inválido.'); end if;
+ if op='edita' then
+  if nm='' then perform banco.no('Escreva o nome.'); end if; t:=t||jsonb_build_object('nome',nm);
+  if ty='emp' then if not mgr then perform banco.no('Só o gerente.',403); end if; if t->>'st'='ok' then perform banco.no('Esse combinado já foi aceito.',409); end if;
+   a:=banco.num(d->'val',1,10000000); b:=banco.num(d->'custo',0,10000000); c:=banco.num(d->'n',1,60);
+   if a is null or b is null or c is null or a+b<c or banco.dt(d->>'venc') is null then perform banco.no('Confira os valores e a data.'); end if;
+   t:=t||jsonb_build_object('val',a,'custo',b,'n',c,'venc',d->>'venc','st','prop','pg','{}'::jsonb);
+  elsif ty='conta' then if t ? 'pago' then perform banco.no('Essa conta já foi paga.',409); end if;
+   a:=banco.num(d->'amount',1,10000000); if a is null or banco.dt(d->>'venc') is null then perform banco.no('Confira o valor e a data.'); end if;
+   t:=t||jsonb_build_object('amount',a,'venc',d->>'venc','quem',left(btrim(coalesce(d->>'quem','')),30),'cat',case when d->>'cat' ~ '^[a-z]{2,12}$' then d->>'cat' else 'outra' end);
+  else a:=banco.num(d->'preco',1,10000000); b:=banco.num(d->'custo',0,10000000); if a is null or b is null then perform banco.no('Confira os valores.'); end if;
+   t:=t||jsonb_build_object('preco',a,'custo',b,'ic',case when d->>'ic' ~ '^[a-z]{2,12}$' then d->>'ic' else 'outro' end); end if;
+ elsif ty='conta' and op='paga' then if t ? 'pago' then perform banco.no('Essa conta já foi paga.',409); end if; t:=t||jsonb_build_object('pago',banco.ms(),'bolso',coalesce(d->'bolso'='true',false));
+ elsif ty='conta' and op='desfaz' then t:=t-'pago'-'bolso';
+ elsif ty='emp' and op in('aceita','conversa') then if mgr or t->>'st'='ok' then perform banco.no('Não permitido.',403); end if; t:=t||jsonb_build_object('st',case when op='aceita' then 'ok' else 'conv' end,'ac',banco.ms());
+ elsif ty='emp' and op in('paga','confirma','desfaz') then
+  p:=banco.num(d->'p',1,(t->>'n')::numeric); if p is null or t->>'st'<>'ok' then perform banco.no('Pedido inválido.'); end if; pg:=t#>array['pg',p::text];
+  if op='paga' then if pg is not null then perform banco.no('Essa parcela já foi paga.',409); end if; pg:=jsonb_build_object('at',banco.ms(),'bolso',coalesce(d->'bolso'='true',false)); if mgr then pg:=pg||jsonb_build_object('ok',banco.ms()); end if;
+  elsif op='confirma' then if not mgr then perform banco.no('Só o gerente.',403); end if; if pg is null or pg ? 'ok' then perform banco.no('Nada para confirmar.',409); end if; pg:=pg||jsonb_build_object('ok',banco.ms());
+  else if pg is null or (pg ? 'ok' and not mgr) then perform banco.no('Não permitido.',403); end if; pg:=null; end if;
+  t:=jsonb_set(t,'{pg}',case when pg is null then (t->'pg')-(p::text) else (t->'pg')||jsonb_build_object(p::text,pg) end);
+ else perform banco.no('Pedido inválido.'); end if;
+ if m='set' then insert into banco.neg values(banco.token(12),kd,t); else update banco.neg set data=t where id=i; end if;
+end $$;
+
 create function banco.write(m text, path text, d jsonb, me text, mgr boolean, sh text) returns void language plpgsql set search_path='' as $$
 declare col text:=split_part(path,'/',1); i text:=substr(path,length(split_part(path,'/',1))+2); kd text; ty text; am bigint; t jsonb; r record; x jsonb; ok boolean;
 begin
@@ -69,6 +114,7 @@ begin
    if d->>'why' in('preciso','quero') and t->>'type'='use' then t:=t||jsonb_build_object('why',d->>'why'); end if;
    update banco.tx set data=t where id=i;
   else perform banco.no('Pedido inválido.'); end if;
+ elsif col='neg' then perform banco.wneg(m,i,d,me,mgr);
  elsif col='bolso' then
   if m='set' then kd:=case when mgr then d->>'kid' else me end; if not exists(select 1 from banco.kids where id=kd) then perform banco.no('Conta inválida.'); end if;
    perform pg_advisory_xact_lock(hashtext('banco:bolso:'||kd));
@@ -83,7 +129,10 @@ begin
    if ty='ok' then t:=t||'{"amount":0}';
    else am:=banco.num(d->'amount',1,10000000); if am is null then perform banco.no('Valor inválido.'); end if;
     if coalesce(d->>'cat','') !~ '^[a-z]{2,12}$' then perform banco.no('Escolha uma categoria.'); end if;
-    t:=t||jsonb_build_object('amount',am,'cat',d->>'cat','note',left(btrim(coalesce(d->>'note','')),40)); end if;
+    t:=t||jsonb_build_object('amount',am,'cat',d->>'cat','note',left(btrim(coalesce(d->>'note','')),40));
+    x:=d->'venda'; if ty='in' and jsonb_typeof(x)='object' then
+     if banco.num(x->'q',1,1000) is null or banco.num(x->'c',0,10000000) is null or btrim(coalesce(x->>'n',''))='' then perform banco.no('Venda inválida.'); end if;
+     t:=t||jsonb_build_object('venda',jsonb_build_object('q',banco.num(x->'q',1,1000),'c',banco.num(x->'c',0,10000000),'n',left(btrim(x->>'n'),40),'i',left(coalesce(x->>'i',''),12),'p',left(coalesce(x->>'p',''),40))); end if; end if;
    if m='set' then insert into banco.bolso values(banco.token(12),kd,t); else update banco.bolso set data=t where id=i; end if;
   else perform banco.no('Pedido inválido.'); end if;
  elsif col='kids' and m='update' then
@@ -96,7 +145,9 @@ begin
   end if;
   if banco.num(d->'seen',0,9e15) is not null then t:=t||jsonb_build_object('seen',banco.num(d->'seen',0,9e15)); end if;
   if banco.num(d->'seenUse',0,9e15) is not null then t:=t||jsonb_build_object('seenUse',banco.num(d->'seenUse',0,9e15)); end if;
+  if banco.num(d->'seenNeg',0,9e15) is not null then t:=t||jsonb_build_object('seenNeg',banco.num(d->'seenNeg',0,9e15)); end if;
   if mgr then
+   if jsonb_typeof(d->'neg')='boolean' then t:=t||jsonb_build_object('neg',d->'neg'); end if;
    if d ? 'name' then t:=t||jsonb_build_object('name',coalesce(nullif(left(btrim(d->>'name'),30),''),t->>'name')); end if;
    if d ? 'mode' then t:=t||jsonb_build_object('mode',case when d->>'mode'='numeros' then 'numeros' else 'visual' end); end if;
    if d ? 'rules' then x:=d->'rules'; if jsonb_typeof(x)<>'array' or jsonb_array_length(x) not between 1 and 500 then perform banco.no('Regra inválida.'); end if;
@@ -165,6 +216,7 @@ begin
   if banco.num(d->'rev',0,9e15)=rv then return '{"same":1}'; end if;
   return jsonb_build_object('rev',rv,'convite',case when mgr then banco.meta('convite') end,
    'kids',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id,'order',q.ord,'pin',q.pin is not null,'photo',q.photo) order by q.ord),'[]') from banco.kids q where mgr or q.id=s.kid),
+   'neg',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id)),'[]') from banco.neg q where mgr or q.kid=s.kid),
    'bolso',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id)),'[]') from banco.bolso q where mgr or q.kid=s.kid),
    'tx',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id)),'[]') from banco.tx q where mgr or q.kid=s.kid));
  elsif a='convite' then if not mgr then perform banco.no('Só o gerente.',403); end if;
