@@ -11,7 +11,7 @@ create index tx_kid on banco.tx(kid);
 create table banco.bolso(id text primary key, kid text not null references banco.kids(id), data jsonb not null);
 create index bolso_kid on banco.bolso(kid);
 alter table banco.bolso enable row level security;
--- meu negócio: empréstimos (emp), contas a pagar (conta) e produtos (prod); as vendas ficam em bolso
+-- meu negócio: empréstimos (emp), contas a pagar (conta), produtos (prod) e encomendas (enc); as vendas ficam em bolso
 create table banco.neg(id text primary key, kid text not null references banco.kids(id), data jsonb not null);
 create index neg_kid on banco.neg(kid);
 alter table banco.neg enable row level security;
@@ -56,7 +56,7 @@ begin
  if m='set' then kd:=case when mgr then d->>'kid' else me end; ty:=d->>'tipo';
  else select * into r from banco.neg where id=i for update; if not found or (not mgr and r.kid<>me) then perform banco.no('Não permitido.',403); end if; kd:=r.kid; t:=r.data; ty:=t->>'tipo'; end if;
  if not exists(select 1 from banco.kids where id=kd and (mgr or data->'neg'='true')) then perform banco.no('Não permitido.',403); end if;
- if ty is null or ty not in('emp','conta','prod') then perform banco.no('Pedido inválido.'); end if;
+ if ty is null or ty not in('emp','conta','prod','enc') then perform banco.no('Pedido inválido.'); end if;
  if m='set' then
   if ty='emp' and not mgr then perform banco.no('Só o gerente.',403); end if;
   perform pg_advisory_xact_lock(hashtext('banco:neg:'||kd));
@@ -73,8 +73,21 @@ begin
   elsif ty='conta' then if t ? 'pago' then perform banco.no('Essa conta já foi paga.',409); end if;
    a:=banco.num(d->'amount',1,10000000); if a is null or banco.dt(d->>'venc') is null then perform banco.no('Confira o valor e a data.'); end if;
    t:=t||jsonb_build_object('amount',a,'venc',d->>'venc','quem',left(btrim(coalesce(d->>'quem','')),30),'cat',case when d->>'cat' ~ '^[a-z]{2,12}$' then d->>'cat' else 'outra' end);
+  elsif ty='enc' then if t->>'st' in('entregue','canc') then perform banco.no('Essa encomenda já foi encerrada.',409); end if;
+   a:=banco.num(d->'q',1,1000); b:=banco.num(d->'u',1,10000000); c:=banco.num(d->'c',0,10000000); p:=case when m='set' then banco.num(d->'pago',0,a*b) else (select coalesce(sum((e->>'v')::bigint),0) from jsonb_array_elements(t->'pgs') e) end;
+   if a is null or b is null or c is null or a*b>10000000 or p is null or p>a*b or btrim(coalesce(d->>'pn',''))='' or banco.dt(d->>'venc') is null then perform banco.no('Confira os valores e a data.'); end if;
+   t:=t||jsonb_build_object('q',a,'u',b,'c',c,'pn',left(btrim(d->>'pn'),40),'pi',left(coalesce(d->>'pi',''),12),'pp',left(coalesce(d->>'pp',''),40),'det',left(btrim(coalesce(d->>'det','')),80),'venc',d->>'venc');
+   if m='set' then t:=t||jsonb_build_object('st','fazer','pgs',case when p>0 then jsonb_build_array(jsonb_build_object('v',p,'at',banco.ms())) else '[]'::jsonb end); end if;
   else a:=banco.num(d->'preco',1,10000000); b:=banco.num(d->'custo',0,10000000); if a is null or b is null then perform banco.no('Confira os valores.'); end if;
    t:=t||jsonb_build_object('preco',a,'custo',b,'ic',case when d->>'ic' ~ '^[a-z]{2,12}$' then d->>'ic' else 'outro' end); end if;
+ elsif ty='enc' and op in('etapa','recebe','tira','cancela','volta') then
+  p:=(t->>'q')::bigint*(t->>'u')::bigint; c:=(select coalesce(sum((e->>'v')::bigint),0) from jsonb_array_elements(t->'pgs') e);
+  if op='volta' then if t->>'st'<>'canc' then perform banco.no('Pedido inválido.'); end if; t:=(t-'dev')||'{"st":"fazer"}';
+  elsif t->>'st'='canc' then perform banco.no('Essa encomenda foi cancelada.',409);
+  elsif op='etapa' then if coalesce(d->>'st','') not in('fazer','pronta','entregue') then perform banco.no('Pedido inválido.'); end if; t:=(t-'ent')||jsonb_build_object('st',d->>'st'); if d->>'st'='entregue' then t:=t||jsonb_build_object('ent',banco.ms()); end if;
+  elsif op='recebe' then a:=banco.num(d->'v',1,p-c); if a is null or jsonb_array_length(t->'pgs')>=50 then perform banco.no('Confira o valor recebido.'); end if; t:=jsonb_set(t,'{pgs}',(t->'pgs')||jsonb_build_object('v',a,'at',banco.ms()));
+  elsif op='tira' then if jsonb_array_length(t->'pgs')=0 then perform banco.no('Nada para desfazer.',409); end if; t:=jsonb_set(t,'{pgs}',(t->'pgs')-(-1));
+  else if t->>'st'='entregue' then perform banco.no('Essa encomenda já foi entregue.',409); end if; a:=banco.num(d->'v',0,c); if a is null then perform banco.no('Confira o valor devolvido.'); end if; t:=t||jsonb_build_object('st','canc','dev',jsonb_build_object('v',a,'at',banco.ms())); end if;
  elsif ty='conta' and op='paga' then if t ? 'pago' then perform banco.no('Essa conta já foi paga.',409); end if; t:=t||jsonb_build_object('pago',banco.ms(),'bolso',coalesce(d->'bolso'='true',false));
  elsif ty='conta' and op='desfaz' then t:=t-'pago'-'bolso';
  elsif ty='emp' and op in('aceita','conversa') then if mgr or t->>'st'='ok' then perform banco.no('Não permitido.',403); end if; t:=t||jsonb_build_object('st',case when op='aceita' then 'ok' else 'conv' end,'ac',banco.ms());
