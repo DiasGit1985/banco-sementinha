@@ -7,6 +7,10 @@ create table banco.meta(k text primary key, v text not null);
 create table banco.kids(id text primary key, ord int unique not null, data jsonb not null, pin text, photo text);
 create table banco.tx(id text primary key, kid text not null references banco.kids(id), data jsonb not null);
 create index tx_kid on banco.tx(kid);
+-- dinheiro que fica com a criança, fora do banco: ela anota, edita e apaga sozinha
+create table banco.bolso(id text primary key, kid text not null references banco.kids(id), data jsonb not null);
+create index bolso_kid on banco.bolso(kid);
+alter table banco.bolso enable row level security;
 create table banco.devices(h text primary key, at timestamptz not null default now());
 create table banco.sessions(h text primary key, dev text not null references banco.devices(h) on delete cascade, role text not null, kid text references banco.kids(id), exp timestamptz not null);
 create index sessions_dev on banco.sessions(dev);
@@ -52,7 +56,7 @@ begin
    if (select count(*) from banco.tx where kid=kd and (data->>'at')::bigint>banco.ms()-86400000)>=200 then perform banco.no('Muitos lançamentos hoje. Tente amanhã.',429); end if;
   end if;
   t:=jsonb_build_object('kid',kd,'type',ty,'amount',am,'at',banco.ms(),'status',case when ty='plant' or (mgr and ty='dep') then 'ok' else 'wait' end);
-  if ty='dep' then t:=t||jsonb_build_object('to',case when d->>'to'='wallet' then 'wallet' else 'garden' end); end if;
+  if ty='dep' then t:=t||jsonb_build_object('to',case when d->>'to'='wallet' then 'wallet' else 'garden' end); if d->'bolso'='true' then t:=t||'{"bolso":true}'; end if; end if;
   if ty='use' then if coalesce(d->>'why','') not in('preciso','quero','presentear','doar','sonho') then perform banco.no('Escolha o motivo.'); end if;
    t:=t||jsonb_build_object('why',d->>'why','note',left(btrim(coalesce(d->>'note','')),40)); end if;
   insert into banco.tx values(banco.token(12),kd,t);
@@ -64,6 +68,23 @@ begin
    if d->>'status'='ok' and t->>'status'='wait' then t:=t||jsonb_build_object('status','ok','at',banco.ms()); end if;
    if d->>'why' in('preciso','quero') and t->>'type'='use' then t:=t||jsonb_build_object('why',d->>'why'); end if;
    update banco.tx set data=t where id=i;
+  else perform banco.no('Pedido inválido.'); end if;
+ elsif col='bolso' then
+  if m='set' then kd:=case when mgr then d->>'kid' else me end; if not exists(select 1 from banco.kids where id=kd) then perform banco.no('Conta inválida.'); end if;
+   perform pg_advisory_xact_lock(hashtext('banco:bolso:'||kd));
+   if (select count(*) from banco.bolso where kid=kd)>=5000 or (select count(*) from banco.bolso where kid=kd and (data->>'at')::bigint>banco.ms()-86400000)>=200 then perform banco.no('Muitas anotações hoje. Tente amanhã.',429); end if;
+   ty:=d->>'type'; if ty is null or ty not in('in','out','ok') then perform banco.no('Pedido inválido.'); end if;
+   t:=jsonb_build_object('kid',kd,'type',ty,'at',banco.ms());
+  else select * into r from banco.bolso where id=i for update;
+   if not found or (not mgr and r.kid<>me) then perform banco.no('Não permitido.',403); end if; t:=r.data; ty:=t->>'type'; kd:=r.kid;
+  end if;
+  if m='delete' then delete from banco.bolso where id=i;
+  elsif m in('set','update') then
+   if ty='ok' then t:=t||'{"amount":0}';
+   else am:=banco.num(d->'amount',1,10000000); if am is null then perform banco.no('Valor inválido.'); end if;
+    if coalesce(d->>'cat','') !~ '^[a-z]{2,12}$' then perform banco.no('Escolha uma categoria.'); end if;
+    t:=t||jsonb_build_object('amount',am,'cat',d->>'cat','note',left(btrim(coalesce(d->>'note','')),40)); end if;
+   if m='set' then insert into banco.bolso values(banco.token(12),kd,t); else update banco.bolso set data=t where id=i; end if;
   else perform banco.no('Pedido inválido.'); end if;
  elsif col='kids' and m='update' then
   if not mgr and i<>me then perform banco.no('Não permitido.',403); end if;
@@ -144,6 +165,7 @@ begin
   if banco.num(d->'rev',0,9e15)=rv then return '{"same":1}'; end if;
   return jsonb_build_object('rev',rv,'convite',case when mgr then banco.meta('convite') end,
    'kids',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id,'order',q.ord,'pin',q.pin is not null,'photo',q.photo) order by q.ord),'[]') from banco.kids q where mgr or q.id=s.kid),
+   'bolso',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id)),'[]') from banco.bolso q where mgr or q.kid=s.kid),
    'tx',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id)),'[]') from banco.tx q where mgr or q.kid=s.kid));
  elsif a='convite' then if not mgr then perform banco.no('Só o gerente.',403); end if;
   update banco.meta set v=banco.token(18) where banco.meta.k='convite'; delete from banco.devices where h<>dh; update banco.meta set v=(v::bigint+1)::text where banco.meta.k='rev'; return '{"ok":1}';
