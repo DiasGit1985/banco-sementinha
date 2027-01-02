@@ -15,6 +15,8 @@ alter table banco.bolso enable row level security;
 create table banco.neg(id text primary key, kid text not null references banco.kids(id), data jsonb not null);
 create index neg_kid on banco.neg(kid);
 alter table banco.neg enable row level security;
+create table banco.rot(kid text primary key references banco.kids(id), data jsonb not null);
+alter table banco.rot enable row level security;
 create table banco.devices(h text primary key, at timestamptz not null default now());
 create table banco.sessions(h text primary key, dev text not null references banco.devices(h) on delete cascade, role text not null, kid text references banco.kids(id), exp timestamptz not null);
 create index sessions_dev on banco.sessions(dev);
@@ -101,6 +103,56 @@ begin
  if m='set' then insert into banco.neg values(banco.token(12),kd,t); else update banco.neg set data=t where id=i; end if;
 end $$;
 
+create function banco.hm(s text) returns text language sql immutable set search_path='' as $$ select case when s ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then s end $$;
+-- rotina: confere uma atividade (x) e devolve só os campos aceitos
+create function banco.rat(x jsonb, hj text) returns jsonb language plpgsql set search_path='' as $$
+declare nm text:=left(btrim(coalesce(x->>'n','')),30); ds jsonb;
+begin
+ if jsonb_typeof(x->'ds')='array' then select jsonb_agg(v order by v) into ds from (select distinct (e#>>'{}')::int v from jsonb_array_elements(x->'ds') e where e#>>'{}' ~ '^[0-6]$') q; end if;
+ if nm='' or ds is null or coalesce(x->>'t','') not in('estudo','dever','curso','casa','loja','lazer','comer','banho','dormir') or coalesce(x->>'ph','') not in('f','a') or banco.hm(x->>'h') is null or banco.hm(x->>'f') is null or x->>'f'<x->>'h' or (x->>'f'=x->>'h' and x->>'t'<>'dormir') then perform banco.no('Confira o nome, o horário e os dias.'); end if;
+ return jsonb_build_object('id',banco.token(6),'t',x->>'t','n',nm,'ph',x->>'ph','hi',jsonb_build_array(jsonb_build_object('de',hj,'h',x->>'h','f',x->>'f','ds',ds)));
+end $$;
+create function banco.wrot(m text, i text, d jsonb, me text, mgr boolean) returns void language plpgsql set search_path='' as $$
+declare kd text:=case when mgr then i else me end; op text:=coalesce(d->>'op',''); hj text:=banco.dt(d->>'hj'); t jsonb; a jsonb; x jsonb; h jsonb; n int; k int; y jsonb; lim text;
+begin
+ if m<>'update' or not exists(select 1 from banco.kids where id=kd and (mgr or data->'rot'='true')) then perform banco.no('Não permitido.',403); end if;
+ perform pg_advisory_xact_lock(hashtext('banco:rot:'||kd));
+ select data into t from banco.rot where kid=kd;
+ t:=coalesce(t,'{"at":[],"dia":{},"aula":{},"cfg":{"mf":60,"ma":60,"dorme":"21:30","loja":120,"fds":false}}'::jsonb);
+ if op in('at','tira','feito','modelo') and (hj is null or abs(hj::date-current_date)>1) then perform banco.no('Confira a data do aparelho.'); end if;
+ if op in('at','tira','feito') and d ? 'id' then select e.ordinality-1,e.value into k,a from jsonb_array_elements(t->'at') with ordinality e where e.value->>'id'=d->>'id'; if a is null or (a ? 'fim' and op<>'feito') then perform banco.no('Essa atividade não existe mais.',409); end if; end if;
+ if op='at' then
+  if a is null then
+   if jsonb_array_length(t->'at')>=200 or (select count(*) from jsonb_array_elements(t->'at') e where not e ? 'fim')>=50 then perform banco.no('A rotina já tem atividades demais.',429); end if;
+   t:=jsonb_set(t,'{at}',(t->'at')||banco.rat(d,hj));
+  else x:=banco.rat(d||jsonb_build_object('t',a->'t','ph',a->'ph'),hj); y:=x#>'{hi,0}'; h:=a->'hi'; n:=jsonb_array_length(h);
+   if (h->(n-1))-'de'<>y-'de' then if h->(n-1)->>'de'>=hj then h:=h-(n-1); end if; h:=h||y; if jsonb_array_length(h)>40 then h:=h-0; end if; end if;
+   t:=jsonb_set(t,array['at',k::text],a||jsonb_build_object('n',x->'n','hi',h)); end if;
+ elsif op='tira' then if a is null then perform banco.no('Pedido inválido.'); end if;
+  if a#>>'{hi,0,de}'>=hj then t:=jsonb_set(t,'{at}',(t->'at')-k); else t:=jsonb_set(t,array['at',k::text],a||jsonb_build_object('fim',hj)); end if;
+ elsif op='modelo' then x:=d->'ats';
+  if jsonb_typeof(x)<>'array' or jsonb_array_length(x) not between 1 and 15 or exists(select 1 from jsonb_array_elements(t->'at') e where not e ? 'fim' and e->>'ph'=x#>>'{0,ph}') then perform banco.no('Você já tem uma rotina.',409); end if;
+  select jsonb_agg(banco.rat(e,hj)) into y from jsonb_array_elements(x) e; t:=jsonb_set(t,'{at}',(t->'at')||y);
+ elsif op='feito' then if a is null then perform banco.no('Pedido inválido.'); end if;
+  x:=coalesce(t#>array['dia',hj],'{}'); h:=coalesce(x->'f','{}');
+  if d->'v'='true' then if banco.hm(d->>'hr') is null then perform banco.no('Pedido inválido.'); end if; h:=h||jsonb_build_object(a->>'id',d->>'hr'); else h:=h-(a->>'id'); end if;
+  x:=jsonb_build_object('f',h); if d->'ok'='true' then x:=x||'{"ok":1}'; end if; lim:=(hj::date-100)::text;
+  select coalesce(jsonb_object_agg(e.key,case when e.key<lim then '{"ok":1}'::jsonb else e.value end),'{}') into y from jsonb_each((t->'dia')||jsonb_build_object(hj,x)) e where e.key>=lim or e.value ? 'ok';
+  t:=jsonb_set(t,'{dia}',y);
+ elsif op='aula' then
+  if (d->>'ini' is not null and banco.dt(d->>'ini') is null) or (d->>'fim' is not null and banco.dt(d->>'fim') is null) or banco.hm(d->>'sai') is null or jsonb_typeof(d->'hor')<>'array' or jsonb_typeof(d->'gr')<>'array' then perform banco.no('Confira as datas e os horários.'); end if;
+  n:=jsonb_array_length(d->'hor'); if n not between 1 and 10 or jsonb_array_length(d->'gr')<>n or exists(select 1 from jsonb_array_elements_text(d->'hor') e where banco.hm(e) is null) or exists(select 1 from jsonb_array_elements(d->'gr') e where case when jsonb_typeof(e)='array' then jsonb_array_length(e)<>5 else true end) then perform banco.no('Confira os horários das aulas.'); end if;
+  select jsonb_agg((select jsonb_agg(left(btrim(coalesce(c,'')),12) order by p) from jsonb_array_elements_text(e.value) with ordinality z(c,p)) order by e.ordinality) into y from jsonb_array_elements(d->'gr') with ordinality e;
+  t:=jsonb_set(t,'{aula}',jsonb_build_object('ini',d->>'ini','fim',d->>'fim','sai',d->>'sai','hor',d->'hor','gr',y));
+ elsif op='visto' then if t ? 'rec' then t:=jsonb_set(t,'{rec,v}','true'); end if;
+ elsif op='cfg' and mgr then
+  if banco.num(d->'mf',0,300) is null or banco.num(d->'ma',0,300) is null or banco.num(d->'loja',15,600) is null or banco.hm(d->>'dorme') is null then perform banco.no('Confira os limites.'); end if;
+  t:=jsonb_set(t,'{cfg}',jsonb_build_object('mf',banco.num(d->'mf',0,300),'ma',banco.num(d->'ma',0,300),'loja',banco.num(d->'loja',15,600),'dorme',d->>'dorme','fds',coalesce(d->'fds'='true',false)));
+ elsif op='recado' and mgr and coalesce(d->>'r','') in('parabens','continue','orgulho') then t:=t||jsonb_build_object('rec',jsonb_build_object('r',d->>'r','at',banco.ms()));
+ else perform banco.no('Pedido inválido.'); end if;
+ insert into banco.rot values(kd,t) on conflict(kid) do update set data=excluded.data;
+end $$;
+
 create function banco.write(m text, path text, d jsonb, me text, mgr boolean, sh text) returns void language plpgsql set search_path='' as $$
 declare col text:=split_part(path,'/',1); i text:=substr(path,length(split_part(path,'/',1))+2); kd text; ty text; am bigint; t jsonb; r record; x jsonb; ok boolean;
 begin
@@ -128,6 +180,7 @@ begin
    update banco.tx set data=t where id=i;
   else perform banco.no('Pedido inválido.'); end if;
  elsif col='neg' then perform banco.wneg(m,i,d,me,mgr);
+ elsif col='rot' then perform banco.wrot(m,i,d,me,mgr);
  elsif col='bolso' then
   if m='set' then kd:=case when mgr then d->>'kid' else me end; if not exists(select 1 from banco.kids where id=kd) then perform banco.no('Conta inválida.'); end if;
    perform pg_advisory_xact_lock(hashtext('banco:bolso:'||kd));
@@ -161,6 +214,7 @@ begin
   if banco.num(d->'seenNeg',0,9e15) is not null then t:=t||jsonb_build_object('seenNeg',banco.num(d->'seenNeg',0,9e15)); end if;
   if mgr then
    if jsonb_typeof(d->'neg')='boolean' then t:=t||jsonb_build_object('neg',d->'neg'); end if;
+   if jsonb_typeof(d->'rot')='boolean' then t:=t||jsonb_build_object('rot',d->'rot'); end if;
    if d ? 'name' then t:=t||jsonb_build_object('name',coalesce(nullif(left(btrim(d->>'name'),30),''),t->>'name')); end if;
    if d ? 'mode' then t:=t||jsonb_build_object('mode',case when d->>'mode'='numeros' then 'numeros' else 'visual' end); end if;
    if d ? 'rules' then x:=d->'rules'; if jsonb_typeof(x)<>'array' or jsonb_array_length(x) not between 1 and 500 then perform banco.no('Regra inválida.'); end if;
@@ -229,6 +283,7 @@ begin
   if banco.num(d->'rev',0,9e15)=rv then return '{"same":1}'; end if;
   return jsonb_build_object('rev',rv,'convite',case when mgr then banco.meta('convite') end,
    'kids',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id,'order',q.ord,'pin',q.pin is not null,'photo',q.photo) order by q.ord),'[]') from banco.kids q where mgr or q.id=s.kid),
+   'rot',(select coalesce(jsonb_agg(q.data||jsonb_build_object('kid',q.kid)),'[]') from banco.rot q where mgr or q.kid=s.kid),
    'neg',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id)),'[]') from banco.neg q where mgr or q.kid=s.kid),
    'bolso',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id)),'[]') from banco.bolso q where mgr or q.kid=s.kid),
    'tx',(select coalesce(jsonb_agg(q.data||jsonb_build_object('id',q.id)),'[]') from banco.tx q where mgr or q.kid=s.kid));
