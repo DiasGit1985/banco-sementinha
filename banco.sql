@@ -148,6 +148,7 @@ begin
  elsif op='cfg' and mgr then
   if banco.num(d->'mf',0,300) is null or banco.num(d->'ma',0,300) is null or banco.num(d->'loja',15,600) is null or banco.hm(d->>'dorme') is null then perform banco.no('Confira os limites.'); end if;
   t:=jsonb_set(t,'{cfg}',jsonb_build_object('mf',banco.num(d->'mf',0,300),'ma',banco.num(d->'ma',0,300),'loja',banco.num(d->'loja',15,600),'dorme',d->>'dorme','fds',coalesce(d->'fds'='true',false)));
+ elsif op='zera' and mgr then t:=t||'{"at":[],"dia":{}}'::jsonb;
  elsif op='recado' and mgr and coalesce(d->>'r','') in('parabens','continue','orgulho') then t:=t||jsonb_build_object('rec',jsonb_build_object('r',d->>'r','at',banco.ms()));
  else perform banco.no('Pedido inválido.'); end if;
  insert into banco.rot values(kd,t) on conflict(kid) do update set data=excluded.data;
